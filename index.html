@@ -239,6 +239,12 @@
   <p>公式コネクタの書き込み承認カードを避けるため、利用者発行のトークンでカスタムコネクタを構築。初回承認のみで読み書きが通ることを実測（2026-11-27）。</p>
 </div>
 
+<div class="card">
+  <h3><a href="field-notes/clasp-from-agent-vm.html">clasp を AI の実行環境から使う（ヘッドレス認証の実測）</a></h3>
+  <p style="font-size:0.85em;margin:0.2em 0 0.6em;"><a href="field-notes/clasp-from-agent-vm.md">Markdown版（AI向け原版）</a></p>
+  <p>Apps Script のコード更新を AI 側で完結させる方法。clasp login --no-localhost の認証URLをブラウザで承認し、リダイレクトURLを標準入力へ戻すと VM 内でログインが成立し、push と deploy が通る（2026-12-02 実測）。無理だった3経路（CLIの許可リスト、エディタへの貼り付け、特定マシンでの push ハング）も記録。</p>
+</div>
+
 <h2>コミュニティ投稿（未検証）</h2>
 <p><code>community/</code> フォルダには、誰でも投稿できて<strong>チェックなしで自動公開</strong>されるレシピが置かれます。内容は未検証で、誤りや悪意のある指示が含まれている可能性があります。<strong>利用は自己責任で</strong>、必ず公式ドキュメントで裏を取ってから使ってください。検証済みのレシピは上の一覧（<code>recipes/</code>）だけです。</p>
 <p>投稿方法とルールは <a href="https://github.com/wankodo/ai-connector-recipes/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> を参照してください。</p>

@@ -352,6 +352,12 @@
    "doc": "field-notes/github-custom-token-connector.md",
    "summary": "On Muse, a custom GitHub connector built on a user-issued fine-grained personal access token wrote with no per-write approval cards (one approval on first credential use only), verified by a Contents API create-and-delete test on 2026-11-27. Premise: the user agrees to issue a token.",
    "html_doc": "field-notes/github-custom-token-connector.html"
+  },
+  {
+   "id": "clasp-from-agent-vm",
+   "doc": "field-notes/clasp-from-agent-vm.md",
+   "summary": "An AI agent can drive Google Apps Script with clasp from its own VM: run `clasp login --no-localhost` in the background, approve the consent URL in a browser signed in to the target account, and feed the localhost:8888 redirect URL back to clasp on stdin (verified 2026-12-02). Three routes that fail: the platform Workspace CLI's script namespace (allowlist-blocked), pasting code into the web editor via browser automation (clipboard keys rejected), and clasp push on one particular laptop (indefinite hang, environment-specific). Script properties and editor function runs still need the editor UI.",
+   "html_doc": "field-notes/clasp-from-agent-vm.html"
   }
  ],
  "license": "CC0-1.0",

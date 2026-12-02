@@ -62,6 +62,7 @@ Recipes are tagged with one of four statuses — the tag tells you what to do ne
 - [Muse OAuth single-domain rule](field-notes/muse-oauth-single-domain-rule.md): Muse's connector flow requires all OAuth endpoints on one issuer domain; Google's split domains block every Google API. Workarounds listed.
 - [AdSense and AI crawlers](field-notes/adsense-ai-crawler-traffic.md): AdSense counts only human browser views (official help). AI-search work pays via citations and human referrals.
 - [GitHub custom token connector on Muse](field-notes/github-custom-token-connector.md): A token-based custom connector writes without per-write approval cards (verified 2026-11-27). Premise: the user issues their own fine-grained token.
+- [clasp from an agent's own VM](field-notes/clasp-from-agent-vm.md): An agent can push and deploy Apps Script code with clasp running in its own VM — headless login via `clasp login --no-localhost` plus a browser-approved consent URL fed back on stdin (verified 2026-12-02). Also records three routes that fail: a Workspace CLI's blocked script namespace, editor paste via browser automation, and a machine-specific push hang.
 
 ## Notes for agents
 
