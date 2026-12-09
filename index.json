@@ -372,25 +372,25 @@
  "sister_projects": [
   {
    "name": "Mobility Simulator",
-   "url": "https://wankodo.github.io/mobility-simulator/",
+   "url": "https://yorozu-dougubako.github.io/mobility-simulator/",
    "about": "Train fares, expressway tolls, rental cars and other travel-cost calculators (Japan). Static pages, no API keys."
   },
   {
    "name": "Money Tools",
-   "url": "https://wankodo.github.io/money-tools/",
+   "url": "https://yorozu-dougubako.github.io/money-tools/",
    "about": "Bookkeeping, estimates, invoices, scholarship repayment and other money calculators."
   },
   {
    "name": "Fortune Tools",
-   "url": "https://wankodo.github.io/uranai/",
+   "url": "https://yorozu-dougubako.github.io/uranai/",
    "about": "Tarot, birthday fortune-telling and other divination tools based on formulas and traditional rules."
   },
   {
    "name": "Insurance Tools",
-   "url": "https://wankodo.github.io/insurance/",
+   "url": "https://yorozu-dougubako.github.io/insurance/",
    "about": "Medical and car insurance comparisons, social insurance premium calculators."
   }
  ],
- "combined_index": "https://wankodo.github.io/llms.txt",
+ "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use."
 }
