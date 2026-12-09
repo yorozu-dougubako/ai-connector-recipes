@@ -58,3 +58,9 @@ No Stripe-side blocker for the API-key route, and the general Muse OAuth blocker
 - List endpoints paginate by cursor; a single list call is not the whole ledger. For bulk analytics, note the read-request allocation (500 reads per transaction, rolling 30 days) and prefer filtered lists.
 - A `429` without a `Stripe-Rate-Limited-Reason` header is not a rate limit — per Stripe it might be an object lock timeout (`lock_timeout`), which has a different cause (concurrent access to the same object); serialise mutations on the same object instead of just slowing down.
 - Webhook signing secrets are a different credential from API keys; a connector that only calls the API does not need one, and should not collect one.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Read customers, charges, PaymentIntents, products, invoices, balance, and payouts for your own Stripe account. Write operations such as creating products or invoices should stay behind explicit human approval. Note the separate official Muse Stripe connector route via Stripe&#x27;s MCP service.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Stripe&#x27;s official API documentation on 2026-11-23, REST v1 resources under api.stripe.com.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">The custom-connector registration is unverified, and API keys grant broad account access: use restricted keys where possible and never paste a live key into chat or code.</p>
+</div></details>

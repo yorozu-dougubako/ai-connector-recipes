@@ -61,3 +61,9 @@ What still works: a custom connector (or a plain script / MCP server outside Mus
 - Reads are charged per resource **returned**, not per request: one search page of 100 posts is 100 billed reads. Page sizes and `max_results` are cost controls, not just performance knobs.
 - Rate limits still apply on top of billing (per endpoint, mostly per 15-minute window; responses carry `x-rate-limit-limit` / `x-rate-limit-remaining` / `x-rate-limit-reset`). Paying does not remove them.
 - Prices, caps and endpoint availability have changed repeatedly (2023, 2024, and the 2026-02-06 pay-per-use migration). Treat every number in this recipe as a 2026-11-23 snapshot and re-check the pricing page and the Developer Console before committing a budget.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Plan narrowly: app-only bearer-token public reads are buildable, but acting as a user (posting included) needs OAuth 2.0 user context that Muse&#x27;s custom-connector flow cannot register. Read the pitfalls on pay-per-use pricing before designing around this API.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against X&#x27;s official developer documentation on 2026-11-23.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">Every call is billed under X&#x27;s pricing, so a read-everything connector is not a free option. There is no official Muse connector for X.</p>
+</div></details>

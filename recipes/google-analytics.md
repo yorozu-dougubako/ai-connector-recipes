@@ -50,3 +50,9 @@ Same Google OAuth cross-domain limitation as the AdSense recipe: authorize on `a
 - Don't confuse the property ID (numeric) with the measurement ID (`G-...`) or the account ID.
 - Data API quotas are per project; batch pages into one runReport call instead of one call per page.
 - Fresh properties return empty rows for the first hours; absence of rows is not an error.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Read per-page and per-site traffic (page views, users, sessions) through the Analytics Data API v1beta, with the Admin API only when property management is needed. An official alternative route is noted in the recipe, so check that before building a custom connector.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Google&#x27;s official API references on 2026-11-21.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">GA4 data is sampled and thresholded in some reports, so API numbers may not match a naive page-view count. Property and stream IDs must match the site you intend to measure.</p>
+</div></details>

@@ -62,3 +62,9 @@ For a **custom** Muse connector built on Facebook Login OAuth, expect the same s
 - `/me` and user IDs are app-scoped. Never store a user ID from one app and use it in another, and never confuse a Page ID with the Page's username/vanity URL — get IDs from `GET /me/accounts`.
 - Personal account ≠ Page. Almost everything an agent wants to *publish* must target a Page with a Page access token; building the same flow against a personal profile is the most common dead end.
 - Token lifetimes are Meta's to change; read `expires_in` from the exchange response instead of hard-coding 60 days.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">On Muse, use the official Facebook connector instead of building this. The Graph API material here is for other platforms: Page content publishing, profile basics, and Page comment moderation are the covered operations.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Meta&#x27;s official Graph API documentation on 2026-11-23, including the Pages API surface.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">Graph API permissions and app review requirements change over time, and Page access depends on the roles granted to the app. Re-check Meta&#x27;s current permission list before relying on a specific endpoint.</p>
+</div></details>

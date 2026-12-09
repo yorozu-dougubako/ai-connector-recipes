@@ -42,3 +42,9 @@ Muse's secure connector flow requires every OAuth endpoint to sit on a single is
 - The publisher ID looks like `pub-XXXXXXXXXXXXXXXX`; the API account name is `accounts/pub-XXXXXXXXXXXXXXXX`.
 - Report rows are strings; parse numbers before summing.
 - AdSense data is timezone-sensitive: pass `reportingTimeZone` = the account's timezone for day-accurate figures.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Use the AdSense Management API v2 to read site review status and earnings reports instead of opening the console. The human setup happens once in Google Cloud Console; after that, reads are the whole job this recipe covers.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Google&#x27;s official API reference on 2026-11-21.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">This is a read-oriented recipe: it does not change ad settings or fix policy issues. Earnings figures follow AdSense&#x27;s own reporting definitions, which exclude invalid traffic.</p>
+</div></details>

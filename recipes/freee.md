@@ -62,3 +62,9 @@ Plan and app-policy limits that shape what a connector may do:
 - Adding permissions to a reviewed public app invalidates the old access pattern: users must re-authorize for the new scope (calls to newly-scoped endpoints return 403 until they do).
 - The old OAuth endpoints on `secure.freee.co.jp/oauth/*` and `api.freee.co.jp/oauth/*` were retired in December 2020 — any sample code using them is stale; use the `accounts.secure.freee.co.jp/public_api/*` endpoints above.
 - Invoices moved products: since the October 2023 invoice-system change, invoices and quotations are created in the freee Invoice (freee請求書) API, not via the accounting API's legacy invoice endpoints.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">For your own companies, a private app needs no review: connect the Accounting API to read and write deals, account items, partners, and trial balances per company (事業所). HR and Invoice are sibling Public APIs, so check which product&#x27;s API a given endpoint belongs to before wiring it up.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against freee&#x27;s official developer documentation on 2026-11-23.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">Public distribution is conditional: it needs freee&#x27;s app review and is subject to company-count caps. Accounting writes affect real books, so test against a trial company first.</p>
+</div></details>

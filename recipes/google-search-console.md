@@ -34,3 +34,9 @@ Same Google OAuth cross-domain limitation as the AdSense recipe: the authorize e
 - `siteUrl` must match the property string exactly: URL-prefix properties include the protocol (`https://example.com/`), domain properties look like `sc-domain:example.com`. URL-encode it in the path. When unsure, call `GET /webmasters/v3/sites` and copy the string.
 - Search Analytics data lags about 2–3 days; recent dates return partial rows.
 - A sitemap can be listed and still never fetched: check `isPending` and `lastDownloaded`, not just presence.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Read search performance (clicks, impressions, CTR, position), check sitemap status, and inspect URL indexing through the Search Console API and URL Inspection API, instead of opening the console for each property.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Google&#x27;s official Search Console API documentation on 2026-11-21, including the URL Inspection endpoint.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">Performance data lags and is aggregated under Search Console&#x27;s own rules, so it will not reconcile exactly with server logs or analytics. The property must be verified for the account you authenticate as.</p>
+</div></details>

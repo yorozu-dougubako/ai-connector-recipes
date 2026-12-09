@@ -60,3 +60,9 @@ This blocker applies only to building a *custom* connector — the official Muse
 - A service account that "sees nothing" is almost always just not shared in: it has no view into a user's calendar list until the calendar is shared with it (or Workspace domain-wide delegation is granted).
 - Quota errors arrive as `403 usageLimits` or `429 usageLimits` and are rate limits, not permission errors — back off exponentially instead of re-asking for consent.
 - Whether the official connector exposes every v3 method above (e.g. ACL management, watch channels) is unverified（未確認）; this recipe verifies the API surface, not the connector's tool list.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Prefer the official Muse Google Calendar connector. This recipe documents the Calendar API v3 underneath: listing calendars, reading and searching events, free/busy checks, and creating or updating events.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Google&#x27;s official Calendar API documentation on 2026-11-23, including free/busy and event resource shapes.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">Event writes can notify guests, so confirm recipients and notification settings before creating or changing events on someone&#x27;s behalf. Time zones must be explicit in event payloads.</p>
+</div></details>

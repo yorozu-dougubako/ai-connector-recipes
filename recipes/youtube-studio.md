@@ -40,3 +40,9 @@ Same Google OAuth cross-domain limitation as the other Google recipes in this co
 - Analytics data is not final for roughly 2–3 days; treat the most recent days as provisional.
 - Data API quota defaults to 10,000 units/day; `search.list` costs 100 units per call, so prefer `playlistItems` (1 unit) for listing uploads.
 - `estimatedRevenue` is an estimate and is only available for monetized channels/periods.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Read a channel&#x27;s own statistics and estimated revenue through the YouTube Data API v3 and Analytics API v2, the data behind YouTube Studio, instead of relying on third-party estimates. The human setup happens once in Google Cloud Console.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Google&#x27;s official YouTube Data and Analytics API documentation on 2026-11-21.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">Revenue data is estimated and subject to YouTube&#x27;s reporting rules and delays. Only channels the authenticated account owns or manages are readable.</p>
+</div></details>

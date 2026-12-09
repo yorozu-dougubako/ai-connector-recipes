@@ -60,3 +60,9 @@ If you nevertheless try to register Threads as a **custom** connector in Muse, e
 - Posts with more than 5 links fail with `THREADS_API__LINK_LIMIT_EXCEEDED` (enforced since 2025-12-22).
 - `follower_demographics` needs a profile with at least 100 followers and a `breakdown` parameter (`country`, `city`, `age`, or `gender`); insights data does not go back before 2024-04-13.
 - Whether `threads.com/oauth/authorize` has replaced `threads.net/oauth/authorize` as the canonical Authorization Window host after Threads' domain migration is **unverified (未確認)** as of 2026-11-23 — both hosts appear in current material; confirm in the official Get Access Tokens page before hard-coding one.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this recipe, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">Muse ships an official Threads connector, so building your own is unnecessary there. This recipe documents the Threads API for other platforms: profile, posts, replies, and insights reads, plus publishing posts and replies.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified against Meta&#x27;s official Threads API documentation on 2026-11-23, including its publishing flow.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">Publishing acts as the account, so drafts should be approved before posting. Meta&#x27;s permission and review rules apply to public apps.</p>
+</div></details>

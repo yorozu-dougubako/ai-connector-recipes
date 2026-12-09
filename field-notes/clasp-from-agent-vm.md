@@ -35,3 +35,9 @@ Run clasp inside the agent's own VM, and complete its OAuth login headlessly:
 - `clasp deploy --deploymentId` creates a new version on the existing deployment, so the web-app URL stays the same.
 - clasp cannot change script properties and cannot run editor functions. Those still need the editor UI — browser automation can do them (Project Settings for properties; the function dropdown and Run button for execution) — or the project must be set up as an API executable under a Google Cloud project so `clasp run` works.
 - Do not generalise route 3's hang: the same clasp version pushed fine from two other machines. If `clasp push` hangs on one machine, test another environment before concluding anything about clasp or the project.
+
+<details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">How to use this note, its basis, and caveats</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">How to use</h3><p style="margin:.3rem 0;">For updating an Apps Script project from an agent&#x27;s own VM, follow the headless clasp login route that works, and skip the three routes that do not: the platform CLI&#x27;s blocked script namespace, browser-editor pasting, and clasp on a machine where push hangs.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Basis</h3><p style="margin:.3rem 0;">Verified on 2026-12-02 by direct experiment, including which layer each failure sat in.</p>
+<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">Caveats</h3><p style="margin:.3rem 0;">One failure was environment-specific and never isolated, so a route that hangs on one machine may work on another. Script properties and function execution still need the editor UI.</p>
+</div></details>
