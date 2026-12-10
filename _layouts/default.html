@@ -23,10 +23,324 @@
   .nav { font-size: 0.9em; margin-bottom: 1.5rem; }
   .src { font-size: 0.85em; color: #555; border-top: 1px solid #ddd; margin-top: 2.5rem; padding-top: 0.8rem; }
 </style>
+<!-- yd-jsonld:start -->
+{% if page.url contains '/recipes/' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | default: site.description | jsonify }},"url":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}"}</script>{% endif %}
+<!-- yd-jsonld:end -->
 </head>
 <body>
 <p class="nav"><a href="{{ site.baseurl }}/">← AI Agent Connector Recipes &amp; Field Notes トップへ</a></p>
 {{ content }}
+<!-- yd-related:start -->
+{% if page.url == '/recipes/discord.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/freee.html" style="color:inherit;">AIコネクタレシピ：freee (freee Accounting API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/moneyforward.html" style="color:inherit;">AIコネクタレシピ：Money Forward (Money Forward Cloud API v3 / ME)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/notion.html" style="color:inherit;">AIコネクタレシピ：Notion (Notion API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/stripe.html" style="color:inherit;">AIコネクタレシピ：Stripe (Stripe API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/freee.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/threads.html" style="color:inherit;">AIコネクタレシピ：Threads (Threads API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/google-search-console.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-calendar.html" style="color:inherit;">AIコネクタレシピ：Google Calendar (Google Calendar API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-drive.html" style="color:inherit;">AIコネクタレシピ：Google Drive (Google Drive API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-sheets.html" style="color:inherit;">AIコネクタレシピ：Google Sheets (Google Sheets API v4)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/moneyforward.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/youtube-studio.html" style="color:inherit;">AIコネクタレシピ：YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/notion.html" style="color:inherit;">AIコネクタレシピ：Notion (Notion API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/freee.html" style="color:inherit;">AIコネクタレシピ：freee (freee Accounting API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/stripe.html" style="color:inherit;">AIコネクタレシピ：Stripe (Stripe API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/notion.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/yahoo.html" style="color:inherit;">AIコネクタレシピ：Yahoo! JAPAN (Shopping / YOLP / Text Analysis / YConnect)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/stripe.html" style="color:inherit;">AIコネクタレシピ：Stripe (Stripe API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/freee.html" style="color:inherit;">AIコネクタレシピ：freee (freee Accounting API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/stripe.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/rakuten.html" style="color:inherit;">AIコネクタレシピ：Rakuten (Rakuten Web Service)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/notion.html" style="color:inherit;">AIコネクタレシピ：Notion (Notion API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/github.html" style="color:inherit;">AIコネクタレシピ：GitHub (GitHub REST API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/facebook.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/instagram.html" style="color:inherit;">AIコネクタレシピ：Instagram (Instagram Platform — Instagram API with Instagram Login / with Facebook Login)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/freee.html" style="color:inherit;">AIコネクタレシピ：freee (freee Accounting API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/threads.html" style="color:inherit;">AIコネクタレシピ：Threads (Threads API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/github.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/stripe.html" style="color:inherit;">AIコネクタレシピ：Stripe (Stripe API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/notion.html" style="color:inherit;">AIコネクタレシピ：Notion (Notion API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/freee.html" style="color:inherit;">AIコネクタレシピ：freee (freee Accounting API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/gmail.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-calendar.html" style="color:inherit;">AIコネクタレシピ：Google Calendar (Google Calendar API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-drive.html" style="color:inherit;">AIコネクタレシピ：Google Drive (Google Drive API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-sheets.html" style="color:inherit;">AIコネクタレシピ：Google Sheets (Google Sheets API v4)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/instagram.html" style="color:inherit;">AIコネクタレシピ：Instagram (Instagram Platform — Instagram API with Instagram Login / with Facebook Login)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/google-calendar.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-drive.html" style="color:inherit;">AIコネクタレシピ：Google Drive (Google Drive API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-sheets.html" style="color:inherit;">AIコネクタレシピ：Google Sheets (Google Sheets API v4)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/google-drive.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-calendar.html" style="color:inherit;">AIコネクタレシピ：Google Calendar (Google Calendar API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-sheets.html" style="color:inherit;">AIコネクタレシピ：Google Sheets (Google Sheets API v4)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/google-sheets.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-drive.html" style="color:inherit;">AIコネクタレシピ：Google Drive (Google Drive API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-calendar.html" style="color:inherit;">AIコネクタレシピ：Google Calendar (Google Calendar API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/instagram.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-sheets.html" style="color:inherit;">AIコネクタレシピ：Google Sheets (Google Sheets API v4)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/threads.html" style="color:inherit;">AIコネクタレシピ：Threads (Threads API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-drive.html" style="color:inherit;">AIコネクタレシピ：Google Drive (Google Drive API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/threads.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/freee.html" style="color:inherit;">AIコネクタレシピ：freee (freee Accounting API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/github.html" style="color:inherit;">AIコネクタレシピ：GitHub (GitHub REST API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/google-adsense.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/youtube-studio.html" style="color:inherit;">AIコネクタレシピ：YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-sheets.html" style="color:inherit;">AIコネクタレシピ：Google Sheets (Google Sheets API v4)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-drive.html" style="color:inherit;">AIコネクタレシピ：Google Drive (Google Drive API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-calendar.html" style="color:inherit;">AIコネクタレシピ：Google Calendar (Google Calendar API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/google-analytics.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/youtube-studio.html" style="color:inherit;">AIコネクタレシピ：YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-search-console.html" style="color:inherit;">AIコネクタレシピ：Google Search Console (Search Console API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-sheets.html" style="color:inherit;">AIコネクタレシピ：Google Sheets (Google Sheets API v4)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-drive.html" style="color:inherit;">AIコネクタレシピ：Google Drive (Google Drive API v3)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/rakuten.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/stripe.html" style="color:inherit;">AIコネクタレシピ：Stripe (Stripe API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/x.html" style="color:inherit;">AIコネクタレシピ：X (X API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/slack.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/threads.html" style="color:inherit;">AIコネクタレシピ：Threads (Threads API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/facebook.html" style="color:inherit;">AIコネクタレシピ：Facebook (Graph API / Pages API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/freee.html" style="color:inherit;">AIコネクタレシピ：freee (freee Accounting API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/rakuten.html" style="color:inherit;">AIコネクタレシピ：Rakuten (Rakuten Web Service)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/x.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/youtube-studio.html" style="color:inherit;">AIコネクタレシピ：YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/yahoo.html" style="color:inherit;">AIコネクタレシピ：Yahoo! JAPAN (Shopping / YOLP / Text Analysis / YConnect)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/rakuten.html" style="color:inherit;">AIコネクタレシピ：Rakuten (Rakuten Web Service)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/yahoo.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/notion.html" style="color:inherit;">AIコネクタレシピ：Notion (Notion API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/x.html" style="color:inherit;">AIコネクタレシピ：X (X API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/youtube-studio.html" style="color:inherit;">AIコネクタレシピ：YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/line.html" style="color:inherit;">AIコネクタレシピ：LINE (personal accounts)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/youtube-studio.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-analytics.html" style="color:inherit;">AIコネクタレシピ：Google Analytics 4 (Analytics Data API v1beta + Admin API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/google-adsense.html" style="color:inherit;">AIコネクタレシピ：Google AdSense (AdSense Management API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/moneyforward.html" style="color:inherit;">AIコネクタレシピ：Money Forward (Money Forward Cloud API v3 / ME)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/x.html" style="color:inherit;">AIコネクタレシピ：X (X API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/timecode.html" style="color:inherit;">タイムコード変換・ズレ計算</a> <span style="opacity:.65;font-size:.88em;">（映像制作）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% elsif page.url == '/recipes/line.html' %}
+<nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
+  <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
+  <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/youtube-studio.html" style="color:inherit;">AIコネクタレシピ：YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/yahoo.html" style="color:inherit;">AIコネクタレシピ：Yahoo! JAPAN (Shopping / YOLP / Text Analysis / YConnect)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/x.html" style="color:inherit;">AIコネクタレシピ：X (X API v2)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/slack.html" style="color:inherit;">AIコネクタレシピ：Slack (Slack Web API)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/ai-connector-recipes/recipes/rakuten.html" style="color:inherit;">AIコネクタレシピ：Rakuten (Rakuten Web Service)</a> <span style="opacity:.65;font-size:.88em;">（AIレシピ）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/differentiation.html" style="color:inherit;">微分（導関数）</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/partial-differentiation.html" style="color:inherit;">偏微分</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/matrix-multiplication.html" style="color:inherit;">行列の積</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
+  </ul>
+</nav>
+{% endif %}
+<!-- yd-related:end -->
 <p class="src">{% if page.url contains '.html' %}Markdown原版（AI向け）：<a href="{{ site.baseurl }}{{ page.url | replace: '.html', '.md' }}">{{ page.url | replace: '.html', '.md' }}</a> ／ {% endif %}このページの内容は CC0 1.0 で権利放棄済みです。プロジェクト：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
 <!-- yd-all-tools --><script src="https://yorozu-dougubako.github.io/all-tools.js?v=6b55f39088" defer></script>
 </body>
