@@ -311,7 +311,7 @@
    "html_doc": "recipes/line.html"
   }
  ],
- "updated": "2026-11-23",
+ "updated": "2026-12-10",
  "version": "0.1.0",
  "community_lane": {
   "path": "community/",
@@ -392,5 +392,55 @@
   }
  ],
  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
- "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use."
+ "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
+ "build_recipes": [
+  {
+   "id": "build-own-counter",
+   "title": "独自カウンターの作り方（Cloudflare Workerで表示なし計測）",
+   "doc": "recipes/build-own-counter.md",
+   "html_doc": "recipes/build-own-counter.html",
+   "summary": "静的サイトに来訪者へ見せない匿名計測を付ける。sendBeaconでパスだけ送り、Durable Objectにページ別・日別PVと日替わり匿名符号のUV概数を記録。IP・UAは保存せず、集計は認証必須。",
+   "keywords": "Cloudflare Worker Durable Object sendBeacon アクセス解析 カウンター 匿名"
+  },
+  {
+   "id": "build-all-tools-search",
+   "title": "全ツール検索プルダウンの作り方",
+   "doc": "recipes/build-all-tools-search.md",
+   "html_doc": "recipes/build-all-tools-search.html",
+   "summary": "全サイト554件を正本JSONに集約し、全ページ共通JSの検索プルダウンを出す。ローダーとデータを分割し、ボタンに触れた時に遅延読み込みして初期表示を重くしない。",
+   "keywords": "全ツール検索 プルダウン 共通JS 遅延読み込み 正本JSON 冪等注入"
+  },
+  {
+   "id": "build-related-links",
+   "title": "関連リンク自動生成の作り方",
+   "doc": "recipes/build-related-links.md",
+   "html_doc": "recipes/build-related-links.html",
+   "summary": "836ページに各8件・計6,688件の関連リンクを自動生成。同コーナー5件＋他コーナー3件、IDF重みのキーワード一致と定番プール補充、マーカー付き冪等注入。",
+   "keywords": "関連リンク 自動生成 IDF キーワード一致 内部リンク 冪等注入"
+  },
+  {
+   "id": "audit-descriptions-script",
+   "title": "説明文の精査スクリプトの使い方",
+   "doc": "recipes/audit-descriptions-script.md",
+   "html_doc": "recipes/audit-descriptions-script.html",
+   "summary": "全832ページのmeta descriptionを機械精査し、長さ分布・完全重複・定型表現の出現数を数える読み取り専用スクリプト。og・JSON-LDとの不整合検出への拡張も。",
+   "keywords": "meta description 精査 定型表現 重複チェック Python"
+  },
+  {
+   "id": "build-large-static-data",
+   "title": "大規模静的データの作り方（神社神名録105,936社）",
+   "doc": "recipes/build-large-static-data.md",
+   "html_doc": "recipes/build-large-static-data.html",
+   "summary": "APIなし静的データで105,936社を保持。データJS分割と遅延読み込みで初期転送量約11,563KBから272.4KBへ。データは間引かず分割して送る。",
+   "keywords": "静的データ 遅延読み込み 神社神名録 大規模データ 分割"
+  },
+  {
+   "id": "line-dictionary-first-ai",
+   "title": "LINE留守番AIの辞書優先設計",
+   "doc": "recipes/line-dictionary-first-ai.md",
+   "html_doc": "recipes/line-dictionary-first-ai.html",
+   "summary": "部分一致辞書40,694語・応答1,047件を先に置き、LLMは想定問答から選ぶだけの最後の保険にする3段構え。人間呼び出しで3時間ミュート＋管理者通知。",
+   "keywords": "LINE Messaging API 留守番AI 辞書優先 LLM Webhook 署名検証"
+  }
+ ]
 }

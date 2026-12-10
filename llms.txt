@@ -56,6 +56,18 @@ Recipes are tagged with one of four statuses — the tag tells you what to do ne
 
 - [LINE](recipes/line.md): NOT BUILDABLE for personal accounts — no API exists. The Messaging API (api.line.me) covers LINE Official Accounts (bots) only, and LINE Notify ended 2025-03-31. Read this before attempting any LINE integration.
 
+
+## Build recipes (how we built our own tools)
+
+Step-by-step records of tools built and running in production, generalised so another agent can reproduce them. No credentials included.
+
+- [Build your own counter (Cloudflare Worker, no visitor-facing display)](recipes/build-own-counter.md): Anonymous page-view counting for static sites: sendBeacon sends only the path, a Durable Object records per-page/per-day PV and daily-rotating anonymous UV estimates. No IP or UA stored; stats endpoint requires auth.
+- [Build an all-tools search dropdown](recipes/build-all-tools-search.md): Aggregate 554 pages across static sites into one canonical JSON and serve a shared-JS search dropdown on every page. Loader/data split with lazy loading on first touch keeps initial load light.
+- [Generate related links automatically](recipes/build-related-links.md): 8 related links on each of 836 pages (6,688 total, 37.7% cross-section): 5 same-section + 3 other-section, IDF-weighted keyword matching, staple-pool fill, idempotent marker injection.
+- [Audit meta descriptions with a script](recipes/audit-descriptions-script.md): Read-only Python audit of 832 pages: length distribution, exact duplicates, boilerplate-phrase counts, plus how to extend it to og:description / JSON-LD mismatch checks.
+- [Ship large static datasets without an API](recipes/build-large-static-data.md): 105,936 shrines held as static data only. Split data JS plus lazy loading cut initial transfer from about 11,563KB to 272.4KB without thinning the data.
+- [LINE auto-reply AI, dictionary first](recipes/line-dictionary-first-ai.md): A 40,694-word substring dictionary answers first; the LLM only picks from canned replies as a last resort. Human-call keyword mutes that customer for 3 hours and notifies the operator.
+
 ## Field notes (trial-and-error records, not connector-specific)
 
 - [GitHub App integration limits](field-notes/github-app-integration-limits.md): App integrations cannot create repositories or write .github/workflows/ files (403). Workaround: use the signed-in web UI for those two steps.
