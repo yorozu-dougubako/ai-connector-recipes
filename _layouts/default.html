@@ -27,6 +27,7 @@
 {% if page.url contains '/recipes/' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | default: site.description | jsonify }},"url":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}"}</script>{% endif %}
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
+<!-- yd-theme --><link rel="stylesheet" href="https://yorozu-dougubako.github.io/yorozu-theme.css?v=6ee4971146"><script src="https://yorozu-dougubako.github.io/yorozu-theme.js?v=6ee4971146"></script>
 </head>
 <body>
 <p class="nav"><a href="{{ site.baseurl }}/">← AI Agent Connector Recipes &amp; Field Notes トップへ</a></p>
