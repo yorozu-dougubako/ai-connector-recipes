@@ -311,7 +311,7 @@
    "html_doc": "recipes/line.html"
   }
  ],
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "version": "0.1.0",
  "community_lane": {
   "path": "community/",
@@ -394,6 +394,22 @@
  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
  "build_recipes": [
+  {
+   "id": "build-ticket-camera-check",
+   "title": "チケットもぎりアプリの作り方",
+   "doc": "recipes/build-ticket-camera-check.md",
+   "html_doc": "recipes/build-ticket-camera-check.html",
+   "summary": "予約シートと4桁シリアルで照会・入場・取り消しができる受付アプリ。GASサンドボックス内ではiPhoneカメラが開けないため入口ページ側で開き、同じ番号2回読みで自動確定。番号列は表示値で読む（桁区切りで潰れる罠）。",
+   "keywords": "チケット 受付 GAS スプレッドシート カメラ OCR getUserMedia iframe キャッシュ"
+  },
+  {
+   "id": "build-japanese-telop-split",
+   "title": "日本語テロップの文節分割の作り方",
+   "doc": "recipes/build-japanese-telop-split.md",
+   "html_doc": "recipes/build-japanese-telop-split.html",
+   "summary": "日本語テロップを単語・文節の途中で切らない分割。境界候補（句読点・助詞・接続表現・単語境界）を集め上限以下で最後の候補を選び、判定をアライナ側と書き出し側で共通化する。",
+   "keywords": "テロップ 字幕 文節分割 日本語 文字起こし NaturalLanguage 動画編集"
+  },
   {
    "id": "build-own-counter",
    "title": "独自カウンターの作り方（Cloudflare Workerで表示なし計測）",
