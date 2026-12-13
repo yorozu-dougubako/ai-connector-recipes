@@ -311,7 +311,7 @@
    "html_doc": "recipes/line.html"
   }
  ],
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "version": "0.1.0",
  "community_lane": {
   "path": "community/",
@@ -394,6 +394,14 @@
  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
  "build_recipes": [
+  {
+   "id": "prevent-sheet-auto-conversion",
+   "title": "スプレッドシートの自動変換を止める作り方",
+   "doc": "recipes/prevent-sheet-auto-conversion.md",
+   "html_doc": "recipes/prevent-sheet-auto-conversion.html",
+   "summary": "スプレッドシートをDB代わりに使う時の自動変換対策。文字列列は書式なしテキスト（@）に固定し、数値列・数式列は触らず、変換済みの既存値は実セルの形を確認して正規化・書き戻し、移行は版管理して再実行できる形にする。",
+   "keywords": "スプレッドシート Google Apps Script GAS 日付 自動変換 テキスト書式 setNumberFormat 移行"
+  },
   {
    "id": "build-ticket-camera-check",
    "title": "チケットもぎりアプリの作り方",
