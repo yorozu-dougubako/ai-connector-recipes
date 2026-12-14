@@ -311,7 +311,7 @@
    "html_doc": "recipes/line.html"
   }
  ],
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "version": "0.1.0",
  "community_lane": {
   "path": "community/",
@@ -394,6 +394,14 @@
  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
  "build_recipes": [
+  {
+   "id": "build-per-tool-pwa-install",
+   "title": "静的サイトのツールごとにアプリ化（PWA）ボタンを付ける作り方",
+   "doc": "recipes/build-per-tool-pwa-install.md",
+   "html_doc": "recipes/build-per-tool-pwa-install.html",
+   "summary": "数百ページの静的ツールサイトで、ツールごとのmanifest生成により今開いているツール自体をアプリ化できるボタンの作り方。Service Workerなし、端末別の案内分岐、アイコンの中心実測、狭い画面のバー崩壊対策、埋め込み条件文とプライバシー等3点セットの全ページ冪等書き換えまで。",
+   "keywords": "PWA manifest アプリ化 ホーム画面追加 静的サイト iframe 埋め込み 一括書き換え 冪等"
+  },
   {
    "id": "prevent-sheet-auto-conversion",
    "title": "スプレッドシートの自動変換を止める作り方",
