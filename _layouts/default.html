@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html data-yd-hud="shared" lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,26 @@
 {% if page.url contains '/recipes/' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | default: site.description | jsonify }},"url":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}","inLanguage":"ja","mainEntityOfPage":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}"}</script>{% endif %}
 <!-- yd-jsonld:end -->
 <!-- yd-preconnect --><link rel="preconnect" href="https://www.googletagmanager.com">
-<!-- yd-theme --><link rel="stylesheet" href="https://yorozu-dougubako.github.io/yorozu-theme.css?v=861b5b960a"><script src="https://yorozu-dougubako.github.io/yorozu-theme.js?v=861b5b960a"></script>
+<!-- yd-theme --><link rel="stylesheet" href="https://yorozu-dougubako.github.io/yorozu-theme.css?v=e25187a1e1"><script src="https://yorozu-dougubako.github.io/yorozu-theme.js?v=e25187a1e1"></script>
+<!-- yd-seo:start -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}">
+<link rel="alternate" hreflang="ja" href="https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}">
+<link rel="alternate" hreflang="x-default" href="https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="よろず道具箱">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:url" content="https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}">
+<meta property="og:image" content="https://yorozu-dougubako.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<meta name="twitter:description" content="{{ page.description | default: site.description | escape }}">
+<meta name="twitter:image" content="https://yorozu-dougubako.github.io/ogp.png">
+<meta name="theme-color" content="#12283f">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":{{ page.title | jsonify }},"description":{{ page.description | default: site.description | jsonify }},"url":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"よろず道具箱","url":"https://yorozu-dougubako.github.io/"},"publisher":{"@type":"Organization","name":"よろず道具箱","url":"https://yorozu-dougubako.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"よろず道具箱","item":"https://yorozu-dougubako.github.io/"},{"@type":"ListItem","position":2,"name":"AIレシピ集","item":"https://yorozu-dougubako.github.io/ai-connector-recipes/"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"https://yorozu-dougubako.github.io/ai-connector-recipes{{ page.url }}"}]}]}</script>
+<!-- yd-seo:end -->
 </head>
 <body>
 <p class="nav"><a href="{{ site.baseurl }}/">← AI Agent Connector Recipes &amp; Field Notes トップへ</a></p>
