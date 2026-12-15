@@ -311,7 +311,7 @@
    "html_doc": "recipes/line.html"
   }
  ],
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "version": "0.1.0",
  "community_lane": {
   "path": "community/",
@@ -394,6 +394,14 @@
  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
  "build_recipes": [
+  {
+   "id": "build-display-modes-contrast-audit",
+   "title": "静的サイト全ページに表示モードを付け、文字コントラストを機械検査する作り方",
+   "doc": "recipes/build-display-modes-contrast-audit.md",
+   "html_doc": "recipes/build-display-modes-contrast-audit.html",
+   "summary": "数百ページの静的サイトで、除外リストを明記したうえで全ページに共通の表示モード切替を冪等注入し、実ブラウザ描画で全ページ×全モードの文字コントラスト（WCAG AA）を機械検査して共通CSS側から系統的に直す作り方。残件は理由を言えるものだけにし、SEO補完は表示と検査の後に同じ型で行う。",
+   "keywords": "表示モード テーマ切替 コントラスト WCAG アクセシビリティ 静的サイト 一括注入 冪等 SEO"
+  },
   {
    "id": "build-per-tool-pwa-install",
    "title": "静的サイトのツールごとにアプリ化（PWA）ボタンを付ける作り方",
