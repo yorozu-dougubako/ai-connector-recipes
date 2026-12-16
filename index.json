@@ -399,7 +399,7 @@
    "title": "macOSデスクトップペットを透過GIFとSwiftで作る作り方",
    "doc": "recipes/build-macos-desktop-pet-transparent-gif.md",
    "html_doc": "recipes/build-macos-desktop-pet-transparent-gif.html",
-   "summary": "macOSのデスクトップペットを、透過GIF（通常・考え中・おかえり）と静止画（寝）、Swift/AppKitの透明ウィンドウで作る作り方。常駐の軽さでGIFを、顔の同一性でバストアップ素材を選び、無操作判定はOSの最終入力時刻だけを読んで外部通信しない。吹き出しの帯を常時確保して本体の伸びを防ぎ、ビルドは一時フォルダで組み立てて成功後にだけ既存.appと入れ替える。Mac実機確認は未了である点も明記する。",
+   "summary": "macOSのデスクトップペットを、透過GIF（通常・考え中・おかえり）と静止画（寝）、Swift/AppKitの透明ウィンドウで作る作り方。常駐の軽さでGIFを、顔の同一性でバストアップ素材を選び、無操作判定はOSの最終入力時刻だけを読んで外部通信しない。吹き出しの帯を常時確保して本体の伸びを防ぎ、ビルドは一時フォルダで組み立てて成功後にだけ既存.appと入れ替える。MacBookでビルド・起動成功まで確認した。",
    "keywords": "macOS デスクトップペット 透過GIF Swift AppKit 常駐 無操作判定"
   },
   {
