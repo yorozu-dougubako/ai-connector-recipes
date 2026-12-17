@@ -311,7 +311,7 @@
    "html_doc": "recipes/line.html"
   }
  ],
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "version": "0.1.0",
  "community_lane": {
   "path": "community/",
@@ -394,6 +394,14 @@
  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
  "build_recipes": [
+  {
+   "id": "tune-local-tts-character-voice",
+   "title": "ローカルTTSでキャラクターの声を詰める作り方",
+   "doc": "recipes/tune-local-tts-character-voice.md",
+   "html_doc": "recipes/tune-local-tts-character-voice.html",
+   "summary": "ローカルTTS（外部送信なし・APIキー不要、生成は喋る長さの約10倍）でキャラクターの声を作る作り方。サンプルに番号と説明文を残して低さ・かすれ・抑揚を一要素ずつ聞き比べ、確定サンプルから参照音声を作って声を固定し、速さはテンポ指示だけを分けて載せる（速くすると声が高くなる問題の解き方）。曖昧な感想は発音か速さかを先に確かめ、一言は事前生成して配置し、実機再生が未確認の間はその旨を明記する。",
+   "keywords": "ローカルTTS 音声合成 声作り 参照音声 テンポ 事前生成"
+  },
   {
    "id": "build-macos-desktop-pet-transparent-gif",
    "title": "macOSデスクトップペットを透過GIFとSwiftで作る作り方",
