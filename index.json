@@ -311,7 +311,7 @@
    "html_doc": "recipes/line.html"
   }
  ],
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "version": "0.1.0",
  "community_lane": {
   "path": "community/",
@@ -394,6 +394,14 @@
  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
  "build_recipes": [
+  {
+   "id": "help-page-screen-figures-webp",
+   "title": "使い方ページの画面図を崩れない画像にして軽くする作り方",
+   "doc": "recipes/help-page-screen-figures-webp.md",
+   "html_doc": "recipes/help-page-screen-figures-webp.html",
+   "summary": "使い方ページの画面説明図を、端末幅で崩れるHTML/CSSモックのまま置かず画像化する作り方。レイアウトとボタン文言は実物に忠実に、本文だけ無記名の例文へ置き換え、十分な幅のPNG（実測2448px）にしてタップで原寸拡大できる形にする。軽量化はロスレスWebPで、元のPNGとピクセル単位で差がないことを確かめてから差し替え（実測で約1.8MBから約0.76MBへ58%減）、PNGは原版と非対応環境のフォールバックとして残す。ワークフロー操作図は全画面イメージ背景に番号と矢印で順路だけを示して簡単さを見せ、矢印の位置修正は画像編集で背景を欠けさせず、生成元HTMLと再描画スクリプトを残して再描画で入れる。実機でのタップ体感が未確認の間はその旨を明記する。",
+   "keywords": "使い方ページ 画面図 画像化 ロスレスWebP picture 再描画"
+  },
   {
    "id": "tune-local-tts-character-voice",
    "title": "ローカルTTSでキャラクターの声を詰める作り方",
