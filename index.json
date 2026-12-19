@@ -395,6 +395,14 @@
  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
  "build_recipes": [
   {
+   "id": "decide-project-resolution-at-entrance",
+   "title": "動画編集補助アプリでプロジェクト解像度とフレームレートを入口で決める作り方",
+   "doc": "recipes/decide-project-resolution-at-entrance.md",
+   "html_doc": "recipes/decide-project-resolution-at-entrance.html",
+   "summary": "テロップ等の位置・大きさを決める動画編集補助アプリで、プロジェクト解像度とフレームレートを書き出し時ではなく最初の工程で決める作り方。後から枠を変えると位置が全部ずれるため、入口で決めて書き出しは確認だけにする。選択肢は発明せず相手ソフトの並びを真似る（実測ではFCP：縦720×1280・1080×1920・2160×3840、スクエア、8K〜720p HD、NTSC SD、カスタム入力、既定は素材合わせ）。アナモルフィックは種別を区別して保存し表示縦横比でプレビューする。プレビューは決めた枠へ素材をフィットさせた後、つまり相手ソフトで自動縮小・拡大された後の見え方に揃え、相対サイズと位置が違って見えて自社が間違っている判定を受けるのを防ぐ。フレームレートも入口で決め（既定29.97p）、他の画面のfpsは表示だけにして変更場所を一本化する。真似するのは解像度とフレームレートの土台までで、レンダリング品質と3Dは真似しない。相手ソフト実機での一致が未確認の間はその旨を明記する。",
+   "keywords": "解像度 フレームレート プロジェクト設定 プレビュー FCP 縦型 アナモルフィック"
+  },
+  {
    "id": "help-page-screen-figures-webp",
    "title": "使い方ページの画面図を崩れない画像にして軽くする作り方",
    "doc": "recipes/help-page-screen-figures-webp.md",
