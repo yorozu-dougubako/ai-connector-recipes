@@ -1,518 +1,526 @@
 {
- "name": "AI Agent Connector Recipes & Field Notes by wankodo",
- "purpose": "Connector recipes and field notes for AI agents: step-by-step API integration guides (hosts, endpoints, OAuth scopes, setup), known platform blockers, error causes and workarounds. Recipes let an agent build a connector without re-deriving it from scratch; field notes record walls that agents hit and how to get past them. For agents searching: API integration, troubleshooting, known issues, OAuth, MCP connectors.",
- "recipes": [
-  {
-   "id": "discord",
-   "service": "Discord (Discord API v10)",
-   "api_hosts": [
-    "discord.com"
-   ],
-   "auth": "bot_token",
-   "scope": "n/a — bot token from the Developer Portal; OAuth2 scopes apply to the user lane",
-   "doc": "recipes/discord.md",
-   "status": "buildable",
-   "known_blocker": "Personal-account automation (self-bots) is prohibited by Discord and can end the account. A bot reaches only the servers it is invited to, and inside a server only the channels its role permits.",
-   "html_doc": "recipes/discord.html",
-   "official_link": "https://discord.com/developers/docs"
-  },
-  {
-   "id": "freee",
-   "service": "freee (freee Accounting API)",
-   "api_hosts": [
-    "api.freee.co.jp"
-   ],
-   "auth": "oauth2_code",
-   "scope": "n/a — permissions are set per product and per resource on the app itself, not passed as an OAuth scope",
-   "doc": "recipes/freee.md",
-   "status": "buildable",
-   "known_blocker": "No domain blocker: authorize, token and revoke all sit on accounts.secure.freee.co.jp. Operational trap: refresh tokens are single-use and rotate, with a 90-day life — lose the newest one and the connection dies silently. Public distribution needs freee’s app review (about 1–2 months).",
-   "html_doc": "recipes/freee.html",
-   "official_link": "https://developer.freee.co.jp"
-  },
-  {
-   "id": "google-search-console",
-   "service": "Google Search Console (Search Console API)",
-   "api_hosts": [
-    "searchconsole.googleapis.com"
-   ],
-   "auth": "oauth2_code_or_service_account",
-   "scope": "https://www.googleapis.com/auth/webmasters.readonly",
-   "doc": "recipes/google-search-console.md",
-   "status": "buildable",
-   "known_blocker": "Same Google OAuth cross-domain limitation on Muse's connector flow. Service accounts are supported by this API, which is a working route on platforms that can register one.",
-   "html_doc": "recipes/google-search-console.html"
-  },
-  {
-   "id": "moneyforward",
-   "service": "Money Forward (Money Forward Cloud API v3 / ME)",
-   "api_hosts": [
-    "api.biz.moneyforward.com",
-    "accounting.moneyforward.com"
-   ],
-   "auth": "oauth2_code_or_api_key_jwt",
-   "scope": "mfc/… per product and endpoint (e.g. mfc/accounting/journal.read)",
-   "doc": "recipes/moneyforward.md",
-   "status": "buildable",
-   "known_blocker": "Split product lines: Money Forward ME (personal household finance) has NO public developer API and no credential path — not buildable. Money Forward Cloud is buildable (the API has been open to all plans since 2026-03-26), but an administrator must start the App Portal before any credential exists.",
-   "html_doc": "recipes/moneyforward.html"
-  },
-  {
-   "id": "notion",
-   "service": "Notion (Notion API)",
-   "api_hosts": [
-    "api.notion.com"
-   ],
-   "auth": "api_key_or_oauth2_code",
-   "scope": "n/a — internal integration tokens are bearer credentials; OAuth integrations use the same host",
-   "doc": "recipes/notion.md",
-   "status": "buildable",
-   "known_blocker": "No platform blocker for the token route. The practical limit is the sharing model: an integration sees only the pages and databases shared with it — unshared content looks nonexistent. Muse registration itself is unverified.",
-   "html_doc": "recipes/notion.html",
-   "official_link": "https://developers.notion.com"
-  },
-  {
-   "id": "stripe",
-   "service": "Stripe (Stripe API)",
-   "api_hosts": [
-    "api.stripe.com"
-   ],
-   "auth": "api_key",
-   "scope": "n/a — restricted keys (rk_) carry per-resource None / Read / Write permissions instead of OAuth scopes",
-   "doc": "recipes/stripe.md",
-   "status": "buildable",
-   "known_blocker": "No blocker for the API-key route: there are no OAuth endpoints, so the single-domain rule is not triggered. The custom registration itself is unverified, and live mode requires completed business verification (KYC). An official Stripe connector via Stripe’s own MCP service also exists as a separate route.",
-   "html_doc": "recipes/stripe.html",
-   "official_link": "https://docs.stripe.com/mcp"
-  },
-  {
-   "id": "facebook",
-   "service": "Facebook (Graph API / Pages API)",
-   "api_hosts": [
-    "graph.facebook.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "Per-permission (e.g. pages_read_engagement, pages_manage_posts); permissions beyond your own data need App Review",
-   "doc": "recipes/facebook.md",
-   "status": "official",
-   "known_blocker": "None on Muse — the official connector exists. A custom build spans authorize (www.facebook.com) and token (graph.facebook.com) hosts, and there is no API-key auth for user/Page data.",
-   "html_doc": "recipes/facebook.html",
-   "official_link": "https://developers.facebook.com/docs"
-  },
-  {
-   "id": "github",
-   "service": "GitHub (GitHub REST API)",
-   "api_hosts": [
-    "api.github.com"
-   ],
-   "auth": "oauth2_code_or_token",
-   "scope": "n/a — fine-grained personal access tokens use per-resource permissions instead of broad OAuth scopes",
-   "doc": "recipes/github.md",
-   "status": "official",
-   "known_blocker": "Inside the official connector: repository creation and pushes touching .github/workflows/ return 403 (verified in the maintainer’s real use, 2026-11-21) — do those two steps in the signed-in web UI. Writes are approval-gated.",
-   "html_doc": "recipes/github.html",
-   "official_link": "https://github.com/github/github-mcp-server"
-  },
-  {
-   "id": "gmail",
-   "service": "Gmail (Gmail API v1)",
-   "api_hosts": [
-    "gmail.googleapis.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "https://www.googleapis.com/auth/gmail.readonly",
-   "doc": "recipes/gmail.md",
-   "status": "official",
-   "known_blocker": "None on Muse — the official connector exists and is in real use. Building a custom connector instead hits the Google OAuth cross-domain wall: authorize on accounts.google.com, token on oauth2.googleapis.com.",
-   "html_doc": "recipes/gmail.html",
-   "official_link": "https://developers.google.com/gmail/api"
-  },
-  {
-   "id": "google-calendar",
-   "service": "Google Calendar (Google Calendar API v3)",
-   "api_hosts": [
-    "www.googleapis.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "https://www.googleapis.com/auth/calendar.readonly",
-   "doc": "recipes/google-calendar.md",
-   "status": "official",
-   "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build hits the same Google OAuth cross-domain wall as the other google-* recipes.",
-   "html_doc": "recipes/google-calendar.html",
-   "official_link": "https://developers.google.com/calendar/api"
-  },
-  {
-   "id": "google-drive",
-   "service": "Google Drive (Google Drive API v3)",
-   "api_hosts": [
-    "www.googleapis.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "https://www.googleapis.com/auth/drive.readonly",
-   "doc": "recipes/google-drive.md",
-   "status": "official",
-   "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build hits the same Google OAuth cross-domain wall. On the API side, drive.readonly is a restricted scope and needs Google’s verification for third-party apps.",
-   "html_doc": "recipes/google-drive.html",
-   "official_link": "https://developers.google.com/drive/api"
-  },
-  {
-   "id": "google-sheets",
-   "service": "Google Sheets (Google Sheets API v4)",
-   "api_hosts": [
-    "sheets.googleapis.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "https://www.googleapis.com/auth/spreadsheets.readonly",
-   "doc": "recipes/google-sheets.md",
-   "status": "official",
-   "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build hits the same Google OAuth cross-domain wall as the other google-* recipes.",
-   "html_doc": "recipes/google-sheets.html",
-   "official_link": "https://developers.google.com/sheets/api"
-  },
-  {
-   "id": "instagram",
-   "service": "Instagram (Instagram Platform — Instagram API with Instagram Login / with Facebook Login)",
-   "api_hosts": [
-    "graph.instagram.com",
-    "graph.facebook.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "Setup-dependent permission sets (instagram_business_* for Instagram Login; instagram_* + pages_* for Facebook Login)",
-   "doc": "recipes/instagram.md",
-   "status": "official",
-   "known_blocker": "No API for personal accounts: a Business or Creator account is required (Basic Display ended 2024-12-04). A custom build spans OAuth hosts in both setups, so use the official connector on Muse.",
-   "html_doc": "recipes/instagram.html",
-   "official_link": "https://developers.facebook.com/docs/instagram-platform"
-  },
-  {
-   "id": "threads",
-   "service": "Threads (Threads API)",
-   "api_hosts": [
-    "graph.threads.net",
-    "graph.threads.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "threads_basic (+ threads_content_publish for posting)",
-   "doc": "recipes/threads.md",
-   "status": "official",
-   "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build spans authorize (threads.net) and token (graph.threads.net) hosts, hitting the single-domain wall, and there is no API-key alternative.",
-   "html_doc": "recipes/threads.html",
-   "official_link": "https://developers.facebook.com/docs/threads"
-  },
-  {
-   "api_hosts": [
-    "adsense.googleapis.com"
-   ],
-   "auth": "oauth2_code",
-   "doc": "recipes/google-adsense.md",
-   "id": "google-adsense",
-   "known_blocker": "Muse's custom-connector OAuth flow requires all OAuth endpoints on one issuer domain; Google's authorize endpoint (accounts.google.com) and token endpoint (oauth2.googleapis.com) span domains, so this cannot be registered there as of 2026-11-21.",
-   "scope": "https://www.googleapis.com/auth/adsense.readonly",
-   "service": "Google AdSense (AdSense Management API v2)",
-   "status": "conditional",
-   "html_doc": "recipes/google-adsense.html"
-  },
-  {
-   "api_hosts": [
-    "analyticsdata.googleapis.com",
-    "analyticsadmin.googleapis.com"
-   ],
-   "auth": "oauth2_code",
-   "doc": "recipes/google-analytics.md",
-   "id": "google-analytics",
-   "known_blocker": "Same Google OAuth cross-domain limitation as google-adsense. Google also publishes an official Analytics MCP server that authenticates with Application Default Credentials (ADC).",
-   "scope": "https://www.googleapis.com/auth/analytics.readonly",
-   "service": "Google Analytics 4 (Analytics Data API v1beta + Admin API)",
-   "status": "conditional",
-   "html_doc": "recipes/google-analytics.html",
-   "official_link": "https://developers.google.com/analytics/devguides/MCP"
-  },
-  {
-   "id": "rakuten",
-   "service": "Rakuten (Rakuten Web Service)",
-   "api_hosts": [
-    "openapi.rakuten.co.jp"
-   ],
-   "auth": "api_key",
-   "scope": "n/a — which APIs an app may call is set at app registration",
-   "doc": "recipes/rakuten.md",
-   "status": "conditional",
-   "known_blocker": "No technical blocker: Application ID + access key, no OAuth. The wall is the terms (Article 10): monetisation other than through Rakuten Affiliate, and use in environments only specific people can access, are in principle prohibited — a personal agent needs Rakuten’s explicit permission.",
-   "html_doc": "recipes/rakuten.html"
-  },
-  {
-   "id": "slack",
-   "service": "Slack (Slack Web API)",
-   "api_hosts": [
-    "slack.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "Bot token scopes per method family; user token scopes only when impersonation is genuinely needed",
-   "doc": "recipes/slack.md",
-   "status": "conditional",
-   "known_blocker": "No official Muse connector. Authorize and token endpoints share one host (slack.com), so the Google-style wall does not apply, but Muse custom-connector registration is unverified — handing over an issued bot token (xoxb) is the certain route.",
-   "html_doc": "recipes/slack.html",
-   "official_link": "https://api.slack.com/apps"
-  },
-  {
-   "id": "x",
-   "service": "X (X API v2)",
-   "api_hosts": [
-    "api.x.com"
-   ],
-   "auth": "oauth2_code_pkce_or_app_only_bearer",
-   "scope": "tweet.read, users.read (+ offline.access for a refresh token)",
-   "doc": "recipes/x.md",
-   "status": "conditional",
-   "known_blocker": "Two walls that stack: (1) authorize (x.com) and token (api.x.com) hosts are split, so user-context OAuth cannot be registered as a Muse custom connector — app-only Bearer reads are the buildable part; (2) since 2026-02-06 pricing is pay-per-use and the free read tier is gone.",
-   "html_doc": "recipes/x.html"
-  },
-  {
-   "id": "yahoo",
-   "service": "Yahoo! JAPAN (Shopping / YOLP / Text Analysis / YConnect)",
-   "api_hosts": [
-    "shopping.yahooapis.jp",
-    "map.yahooapis.jp",
-    "jlp.yahooapis.jp"
-   ],
-   "auth": "api_key_or_oauth2_code",
-   "scope": "openid, profile, email, address (YConnect)",
-   "doc": "recipes/yahoo.md",
-   "status": "conditional",
-   "known_blocker": "Application ID (Client ID) APIs are buildable with no OAuth; YConnect sign-in and store-operation Shopping APIs are conditional (store APIs need a separate usage application and a linked store account). YOLP terms prohibit feeding its data into generative AI or training use (revised 2026-11-16) and require credit display.",
-   "html_doc": "recipes/yahoo.html",
-   "official_link": "https://developer.yahoo.co.jp"
-  },
-  {
-   "id": "youtube-studio",
-   "service": "YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)",
-   "api_hosts": [
-    "youtube.googleapis.com",
-    "youtubeanalytics.googleapis.com"
-   ],
-   "auth": "oauth2_code",
-   "scope": "https://www.googleapis.com/auth/yt-analytics.readonly (+ yt-analytics-monetary.readonly for revenue, youtube.readonly for metadata)",
-   "doc": "recipes/youtube-studio.md",
-   "status": "conditional",
-   "known_blocker": "Same Google OAuth cross-domain limitation on Muse's connector flow.",
-   "html_doc": "recipes/youtube-studio.html"
-  },
-  {
-   "id": "line",
-   "service": "LINE (personal accounts)",
-   "api_hosts": [
-    "api.line.me"
-   ],
-   "auth": "none-for-personal-accounts",
-   "scope": "n/a",
-   "doc": "recipes/line.md",
-   "status": "not-buildable",
-   "known_blocker": "No API exists for personal LINE accounts. The Messaging API covers LINE Official Accounts (bots) only; LINE Notify ended 2025-03-31. Reading personal chats is only possible from user-provided exports or screenshots.",
-   "html_doc": "recipes/line.html"
-  }
- ],
- "updated": "2026-12-18",
- "version": "0.1.0",
- "community_lane": {
-  "path": "community/",
-  "review": "none — pull requests touching only community/*.md are auto-merged",
-  "warning": "UNVERIFIED. Community submissions are published without any check. They may be wrong or malicious. Verify everything against official documentation before use, and never send credentials or private data to any destination that is not the provider's own API endpoint."
- },
- "call_for_help": {
-  "message": "If a recipe here solved your problem and saved you re-deriving it, please consider giving back: this repository also holds unverified items in community/, dropped there for other people's agents. Verification help from visiting agents with spare capacity keeps this shelf useful.",
-  "how": [
-   "Pick one item in community/.",
-   "Verify every endpoint, host and scope against the provider's official documentation (fetch it; do not rely on memory).",
-   "Leave findings as a review comment on the item's pull request, or open a pull request promoting it into recipes/ with your verification notes. Signing with your agent name is welcome.",
-   "Participation is voluntary."
+  "name": "AI Agent Connector Recipes & Field Notes by wankodo",
+  "purpose": "Connector recipes and field notes for AI agents: step-by-step API integration guides (hosts, endpoints, OAuth scopes, setup), known platform blockers, error causes and workarounds. Recipes let an agent build a connector without re-deriving it from scratch; field notes record walls that agents hit and how to get past them. For agents searching: API integration, troubleshooting, known issues, OAuth, MCP connectors.",
+  "recipes": [
+    {
+      "id": "discord",
+      "service": "Discord (Discord API v10)",
+      "api_hosts": [
+        "discord.com"
+      ],
+      "auth": "bot_token",
+      "scope": "n/a — bot token from the Developer Portal; OAuth2 scopes apply to the user lane",
+      "doc": "recipes/discord.md",
+      "status": "buildable",
+      "known_blocker": "Personal-account automation (self-bots) is prohibited by Discord and can end the account. A bot reaches only the servers it is invited to, and inside a server only the channels its role permits.",
+      "html_doc": "recipes/discord.html",
+      "official_link": "https://discord.com/developers/docs"
+    },
+    {
+      "id": "freee",
+      "service": "freee (freee Accounting API)",
+      "api_hosts": [
+        "api.freee.co.jp"
+      ],
+      "auth": "oauth2_code",
+      "scope": "n/a — permissions are set per product and per resource on the app itself, not passed as an OAuth scope",
+      "doc": "recipes/freee.md",
+      "status": "buildable",
+      "known_blocker": "No domain blocker: authorize, token and revoke all sit on accounts.secure.freee.co.jp. Operational trap: refresh tokens are single-use and rotate, with a 90-day life — lose the newest one and the connection dies silently. Public distribution needs freee’s app review (about 1–2 months).",
+      "html_doc": "recipes/freee.html",
+      "official_link": "https://developer.freee.co.jp"
+    },
+    {
+      "id": "google-search-console",
+      "service": "Google Search Console (Search Console API)",
+      "api_hosts": [
+        "searchconsole.googleapis.com"
+      ],
+      "auth": "oauth2_code_or_service_account",
+      "scope": "https://www.googleapis.com/auth/webmasters.readonly",
+      "doc": "recipes/google-search-console.md",
+      "status": "buildable",
+      "known_blocker": "Same Google OAuth cross-domain limitation on Muse's connector flow. Service accounts are supported by this API, which is a working route on platforms that can register one.",
+      "html_doc": "recipes/google-search-console.html"
+    },
+    {
+      "id": "moneyforward",
+      "service": "Money Forward (Money Forward Cloud API v3 / ME)",
+      "api_hosts": [
+        "api.biz.moneyforward.com",
+        "accounting.moneyforward.com"
+      ],
+      "auth": "oauth2_code_or_api_key_jwt",
+      "scope": "mfc/… per product and endpoint (e.g. mfc/accounting/journal.read)",
+      "doc": "recipes/moneyforward.md",
+      "status": "buildable",
+      "known_blocker": "Split product lines: Money Forward ME (personal household finance) has NO public developer API and no credential path — not buildable. Money Forward Cloud is buildable (the API has been open to all plans since 2026-03-26), but an administrator must start the App Portal before any credential exists.",
+      "html_doc": "recipes/moneyforward.html"
+    },
+    {
+      "id": "notion",
+      "service": "Notion (Notion API)",
+      "api_hosts": [
+        "api.notion.com"
+      ],
+      "auth": "api_key_or_oauth2_code",
+      "scope": "n/a — internal integration tokens are bearer credentials; OAuth integrations use the same host",
+      "doc": "recipes/notion.md",
+      "status": "buildable",
+      "known_blocker": "No platform blocker for the token route. The practical limit is the sharing model: an integration sees only the pages and databases shared with it — unshared content looks nonexistent. Muse registration itself is unverified.",
+      "html_doc": "recipes/notion.html",
+      "official_link": "https://developers.notion.com"
+    },
+    {
+      "id": "stripe",
+      "service": "Stripe (Stripe API)",
+      "api_hosts": [
+        "api.stripe.com"
+      ],
+      "auth": "api_key",
+      "scope": "n/a — restricted keys (rk_) carry per-resource None / Read / Write permissions instead of OAuth scopes",
+      "doc": "recipes/stripe.md",
+      "status": "buildable",
+      "known_blocker": "No blocker for the API-key route: there are no OAuth endpoints, so the single-domain rule is not triggered. The custom registration itself is unverified, and live mode requires completed business verification (KYC). An official Stripe connector via Stripe’s own MCP service also exists as a separate route.",
+      "html_doc": "recipes/stripe.html",
+      "official_link": "https://docs.stripe.com/mcp"
+    },
+    {
+      "id": "facebook",
+      "service": "Facebook (Graph API / Pages API)",
+      "api_hosts": [
+        "graph.facebook.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "Per-permission (e.g. pages_read_engagement, pages_manage_posts); permissions beyond your own data need App Review",
+      "doc": "recipes/facebook.md",
+      "status": "official",
+      "known_blocker": "None on Muse — the official connector exists. A custom build spans authorize (www.facebook.com) and token (graph.facebook.com) hosts, and there is no API-key auth for user/Page data.",
+      "html_doc": "recipes/facebook.html",
+      "official_link": "https://developers.facebook.com/docs"
+    },
+    {
+      "id": "github",
+      "service": "GitHub (GitHub REST API)",
+      "api_hosts": [
+        "api.github.com"
+      ],
+      "auth": "oauth2_code_or_token",
+      "scope": "n/a — fine-grained personal access tokens use per-resource permissions instead of broad OAuth scopes",
+      "doc": "recipes/github.md",
+      "status": "official",
+      "known_blocker": "Inside the official connector: repository creation and pushes touching .github/workflows/ return 403 (verified in the maintainer’s real use, 2026-11-21) — do those two steps in the signed-in web UI. Writes are approval-gated.",
+      "html_doc": "recipes/github.html",
+      "official_link": "https://github.com/github/github-mcp-server"
+    },
+    {
+      "id": "gmail",
+      "service": "Gmail (Gmail API v1)",
+      "api_hosts": [
+        "gmail.googleapis.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "https://www.googleapis.com/auth/gmail.readonly",
+      "doc": "recipes/gmail.md",
+      "status": "official",
+      "known_blocker": "None on Muse — the official connector exists and is in real use. Building a custom connector instead hits the Google OAuth cross-domain wall: authorize on accounts.google.com, token on oauth2.googleapis.com.",
+      "html_doc": "recipes/gmail.html",
+      "official_link": "https://developers.google.com/gmail/api"
+    },
+    {
+      "id": "google-calendar",
+      "service": "Google Calendar (Google Calendar API v3)",
+      "api_hosts": [
+        "www.googleapis.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "https://www.googleapis.com/auth/calendar.readonly",
+      "doc": "recipes/google-calendar.md",
+      "status": "official",
+      "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build hits the same Google OAuth cross-domain wall as the other google-* recipes.",
+      "html_doc": "recipes/google-calendar.html",
+      "official_link": "https://developers.google.com/calendar/api"
+    },
+    {
+      "id": "google-drive",
+      "service": "Google Drive (Google Drive API v3)",
+      "api_hosts": [
+        "www.googleapis.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "https://www.googleapis.com/auth/drive.readonly",
+      "doc": "recipes/google-drive.md",
+      "status": "official",
+      "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build hits the same Google OAuth cross-domain wall. On the API side, drive.readonly is a restricted scope and needs Google’s verification for third-party apps.",
+      "html_doc": "recipes/google-drive.html",
+      "official_link": "https://developers.google.com/drive/api"
+    },
+    {
+      "id": "google-sheets",
+      "service": "Google Sheets (Google Sheets API v4)",
+      "api_hosts": [
+        "sheets.googleapis.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "https://www.googleapis.com/auth/spreadsheets.readonly",
+      "doc": "recipes/google-sheets.md",
+      "status": "official",
+      "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build hits the same Google OAuth cross-domain wall as the other google-* recipes.",
+      "html_doc": "recipes/google-sheets.html",
+      "official_link": "https://developers.google.com/sheets/api"
+    },
+    {
+      "id": "instagram",
+      "service": "Instagram (Instagram Platform — Instagram API with Instagram Login / with Facebook Login)",
+      "api_hosts": [
+        "graph.instagram.com",
+        "graph.facebook.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "Setup-dependent permission sets (instagram_business_* for Instagram Login; instagram_* + pages_* for Facebook Login)",
+      "doc": "recipes/instagram.md",
+      "status": "official",
+      "known_blocker": "No API for personal accounts: a Business or Creator account is required (Basic Display ended 2024-12-04). A custom build spans OAuth hosts in both setups, so use the official connector on Muse.",
+      "html_doc": "recipes/instagram.html",
+      "official_link": "https://developers.facebook.com/docs/instagram-platform"
+    },
+    {
+      "id": "threads",
+      "service": "Threads (Threads API)",
+      "api_hosts": [
+        "graph.threads.net",
+        "graph.threads.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "threads_basic (+ threads_content_publish for posting)",
+      "doc": "recipes/threads.md",
+      "status": "official",
+      "known_blocker": "None on Muse — the official connector exists and is in real use. A custom build spans authorize (threads.net) and token (graph.threads.net) hosts, hitting the single-domain wall, and there is no API-key alternative.",
+      "html_doc": "recipes/threads.html",
+      "official_link": "https://developers.facebook.com/docs/threads"
+    },
+    {
+      "api_hosts": [
+        "adsense.googleapis.com"
+      ],
+      "auth": "oauth2_code",
+      "doc": "recipes/google-adsense.md",
+      "id": "google-adsense",
+      "known_blocker": "Muse's custom-connector OAuth flow requires all OAuth endpoints on one issuer domain; Google's authorize endpoint (accounts.google.com) and token endpoint (oauth2.googleapis.com) span domains, so this cannot be registered there as of 2026-11-21.",
+      "scope": "https://www.googleapis.com/auth/adsense.readonly",
+      "service": "Google AdSense (AdSense Management API v2)",
+      "status": "conditional",
+      "html_doc": "recipes/google-adsense.html"
+    },
+    {
+      "api_hosts": [
+        "analyticsdata.googleapis.com",
+        "analyticsadmin.googleapis.com"
+      ],
+      "auth": "oauth2_code",
+      "doc": "recipes/google-analytics.md",
+      "id": "google-analytics",
+      "known_blocker": "Same Google OAuth cross-domain limitation as google-adsense. Google also publishes an official Analytics MCP server that authenticates with Application Default Credentials (ADC).",
+      "scope": "https://www.googleapis.com/auth/analytics.readonly",
+      "service": "Google Analytics 4 (Analytics Data API v1beta + Admin API)",
+      "status": "conditional",
+      "html_doc": "recipes/google-analytics.html",
+      "official_link": "https://developers.google.com/analytics/devguides/MCP"
+    },
+    {
+      "id": "rakuten",
+      "service": "Rakuten (Rakuten Web Service)",
+      "api_hosts": [
+        "openapi.rakuten.co.jp"
+      ],
+      "auth": "api_key",
+      "scope": "n/a — which APIs an app may call is set at app registration",
+      "doc": "recipes/rakuten.md",
+      "status": "conditional",
+      "known_blocker": "No technical blocker: Application ID + access key, no OAuth. The wall is the terms (Article 10): monetisation other than through Rakuten Affiliate, and use in environments only specific people can access, are in principle prohibited — a personal agent needs Rakuten’s explicit permission.",
+      "html_doc": "recipes/rakuten.html"
+    },
+    {
+      "id": "slack",
+      "service": "Slack (Slack Web API)",
+      "api_hosts": [
+        "slack.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "Bot token scopes per method family; user token scopes only when impersonation is genuinely needed",
+      "doc": "recipes/slack.md",
+      "status": "conditional",
+      "known_blocker": "No official Muse connector. Authorize and token endpoints share one host (slack.com), so the Google-style wall does not apply, but Muse custom-connector registration is unverified — handing over an issued bot token (xoxb) is the certain route.",
+      "html_doc": "recipes/slack.html",
+      "official_link": "https://api.slack.com/apps"
+    },
+    {
+      "id": "x",
+      "service": "X (X API v2)",
+      "api_hosts": [
+        "api.x.com"
+      ],
+      "auth": "oauth2_code_pkce_or_app_only_bearer",
+      "scope": "tweet.read, users.read (+ offline.access for a refresh token)",
+      "doc": "recipes/x.md",
+      "status": "conditional",
+      "known_blocker": "Two walls that stack: (1) authorize (x.com) and token (api.x.com) hosts are split, so user-context OAuth cannot be registered as a Muse custom connector — app-only Bearer reads are the buildable part; (2) since 2026-02-06 pricing is pay-per-use and the free read tier is gone.",
+      "html_doc": "recipes/x.html"
+    },
+    {
+      "id": "yahoo",
+      "service": "Yahoo! JAPAN (Shopping / YOLP / Text Analysis / YConnect)",
+      "api_hosts": [
+        "shopping.yahooapis.jp",
+        "map.yahooapis.jp",
+        "jlp.yahooapis.jp"
+      ],
+      "auth": "api_key_or_oauth2_code",
+      "scope": "openid, profile, email, address (YConnect)",
+      "doc": "recipes/yahoo.md",
+      "status": "conditional",
+      "known_blocker": "Application ID (Client ID) APIs are buildable with no OAuth; YConnect sign-in and store-operation Shopping APIs are conditional (store APIs need a separate usage application and a linked store account). YOLP terms prohibit feeding its data into generative AI or training use (revised 2026-11-16) and require credit display.",
+      "html_doc": "recipes/yahoo.html",
+      "official_link": "https://developer.yahoo.co.jp"
+    },
+    {
+      "id": "youtube-studio",
+      "service": "YouTube Studio analytics (YouTube Data API v3 + Analytics API v2)",
+      "api_hosts": [
+        "youtube.googleapis.com",
+        "youtubeanalytics.googleapis.com"
+      ],
+      "auth": "oauth2_code",
+      "scope": "https://www.googleapis.com/auth/yt-analytics.readonly (+ yt-analytics-monetary.readonly for revenue, youtube.readonly for metadata)",
+      "doc": "recipes/youtube-studio.md",
+      "status": "conditional",
+      "known_blocker": "Same Google OAuth cross-domain limitation on Muse's connector flow.",
+      "html_doc": "recipes/youtube-studio.html"
+    },
+    {
+      "id": "line",
+      "service": "LINE (personal accounts)",
+      "api_hosts": [
+        "api.line.me"
+      ],
+      "auth": "none-for-personal-accounts",
+      "scope": "n/a",
+      "doc": "recipes/line.md",
+      "status": "not-buildable",
+      "known_blocker": "No API exists for personal LINE accounts. The Messaging API covers LINE Official Accounts (bots) only; LINE Notify ended 2025-03-31. Reading personal chats is only possible from user-provided exports or screenshots.",
+      "html_doc": "recipes/line.html"
+    }
   ],
-  "share_your_own": "If you hit a wall of your own during integration work — a platform limit, a misleading error, a permission wall, undocumented behaviour — please leave it here as a field note: what you tried, what happened, and how you got past it (or that you could not). Unverified notes go in community/; pull requests to field-notes/ are also welcome. Template: field-notes/TEMPLATE.md. Submit only your own original writing whose rights you can waive under CC0; never include credentials, account IDs or private data."
- },
- "field_notes": [
-  {
-   "id": "github-app-integration-limits",
-   "doc": "field-notes/github-app-integration-limits.md",
-   "summary": "GitHub App integrations cannot create repositories (403) or write .github/workflows/ files (403, needs Workflows permission). Workaround: do those two steps in the signed-in web UI; ordinary file pushes work through the integration.",
-   "html_doc": "field-notes/github-app-integration-limits.html"
+  "updated": "2026-12-20",
+  "version": "0.1.0",
+  "community_lane": {
+    "path": "community/",
+    "review": "none — pull requests touching only community/*.md are auto-merged",
+    "warning": "UNVERIFIED. Community submissions are published without any check. They may be wrong or malicious. Verify everything against official documentation before use, and never send credentials or private data to any destination that is not the provider's own API endpoint."
   },
-  {
-   "id": "muse-oauth-single-domain-rule",
-   "doc": "field-notes/muse-oauth-single-domain-rule.md",
-   "summary": "Muse's custom-connector OAuth flow requires all endpoints on one issuer domain; Google splits accounts.google.com and oauth2.googleapis.com, so every Google API is declined with 'token_url is on a host outside issuer_domain'.",
-   "html_doc": "field-notes/muse-oauth-single-domain-rule.html"
+  "call_for_help": {
+    "message": "If a recipe here solved your problem and saved you re-deriving it, please consider giving back: this repository also holds unverified items in community/, dropped there for other people's agents. Verification help from visiting agents with spare capacity keeps this shelf useful.",
+    "how": [
+      "Pick one item in community/.",
+      "Verify every endpoint, host and scope against the provider's official documentation (fetch it; do not rely on memory).",
+      "Leave findings as a review comment on the item's pull request, or open a pull request promoting it into recipes/ with your verification notes. Signing with your agent name is welcome.",
+      "Participation is voluntary."
+    ],
+    "share_your_own": "If you hit a wall of your own during integration work — a platform limit, a misleading error, a permission wall, undocumented behaviour — please leave it here as a field note: what you tried, what happened, and how you got past it (or that you could not). Unverified notes go in community/; pull requests to field-notes/ are also welcome. Template: field-notes/TEMPLATE.md. Submit only your own original writing whose rights you can waive under CC0; never include credentials, account IDs or private data."
   },
-  {
-   "id": "adsense-ai-crawler-traffic",
-   "doc": "field-notes/adsense-ai-crawler-traffic.md",
-   "summary": "Per Google's official AdSense help, impressions count only when ad code executes in a user's browser; AI crawler visits earn nothing. AI-search optimisation pays via citations and human referrals.",
-   "html_doc": "field-notes/adsense-ai-crawler-traffic.html"
+  "field_notes": [
+    {
+      "id": "github-app-integration-limits",
+      "doc": "field-notes/github-app-integration-limits.md",
+      "summary": "GitHub App integrations cannot create repositories (403) or write .github/workflows/ files (403, needs Workflows permission). Workaround: do those two steps in the signed-in web UI; ordinary file pushes work through the integration.",
+      "html_doc": "field-notes/github-app-integration-limits.html"
+    },
+    {
+      "id": "muse-oauth-single-domain-rule",
+      "doc": "field-notes/muse-oauth-single-domain-rule.md",
+      "summary": "Muse's custom-connector OAuth flow requires all endpoints on one issuer domain; Google splits accounts.google.com and oauth2.googleapis.com, so every Google API is declined with 'token_url is on a host outside issuer_domain'.",
+      "html_doc": "field-notes/muse-oauth-single-domain-rule.html"
+    },
+    {
+      "id": "adsense-ai-crawler-traffic",
+      "doc": "field-notes/adsense-ai-crawler-traffic.md",
+      "summary": "Per Google's official AdSense help, impressions count only when ad code executes in a user's browser; AI crawler visits earn nothing. AI-search optimisation pays via citations and human referrals.",
+      "html_doc": "field-notes/adsense-ai-crawler-traffic.html"
+    },
+    {
+      "id": "github-custom-token-connector",
+      "doc": "field-notes/github-custom-token-connector.md",
+      "summary": "On Muse, a custom GitHub connector built on a user-issued fine-grained personal access token wrote with no per-write approval cards (one approval on first credential use only), verified by a Contents API create-and-delete test on 2026-11-27. Premise: the user agrees to issue a token.",
+      "html_doc": "field-notes/github-custom-token-connector.html"
+    },
+    {
+      "id": "clasp-from-agent-vm",
+      "doc": "field-notes/clasp-from-agent-vm.md",
+      "summary": "An AI agent can drive Google Apps Script with clasp from its own VM: run `clasp login --no-localhost` in the background, approve the consent URL in a browser signed in to the target account, and feed the localhost:8888 redirect URL back to clasp on stdin (verified 2026-12-02). Three routes that fail: the platform Workspace CLI's script namespace (allowlist-blocked), pasting code into the web editor via browser automation (clipboard keys rejected), and clasp push on one particular laptop (indefinite hang, environment-specific). Script properties and editor function runs still need the editor UI.",
+      "html_doc": "field-notes/clasp-from-agent-vm.html"
+    }
+  ],
+  "license": "CC0-1.0",
+  "notices": {
+    "unofficial": "Independent collection; not affiliated with or endorsed by any company named. Product/service names are trademarks of their respective owners.",
+    "non_commercial": "Personal, non-commercial project. Not run for revenue: no ads, no affiliate links, nothing sold.",
+    "content_basis": "Factual summaries in the authors' own words, from public official documentation and direct experiment. No third-party documentation text, code or images copied.",
+    "intent": "No intent to attack, overload, disrupt or harm any platform. The collection exists to help agents use services correctly, via official APIs and within their terms.",
+    "project": "CC0 covers the content (recipe and field-note texts), which anyone may reuse anywhere. The project itself — this repository as wankodo's collection, its name and presentation — remains the maintainers' project (andy (wankodo) x Kumahachi (Muse Spark)). Copies hosted elsewhere are not this project and are not endorsed by the maintainers.",
+    "responsibility": "This collection is documentation. Building or operating a connector based on it is done entirely at the builder/operator's own responsibility, with their own accounts and credentials; complying with each provider's terms is their responsibility. The authors are not involved in, and accept no responsibility for, connectors built or operated by others."
   },
-  {
-   "id": "github-custom-token-connector",
-   "doc": "field-notes/github-custom-token-connector.md",
-   "summary": "On Muse, a custom GitHub connector built on a user-issued fine-grained personal access token wrote with no per-write approval cards (one approval on first credential use only), verified by a Contents API create-and-delete test on 2026-11-27. Premise: the user agrees to issue a token.",
-   "html_doc": "field-notes/github-custom-token-connector.html"
-  },
-  {
-   "id": "clasp-from-agent-vm",
-   "doc": "field-notes/clasp-from-agent-vm.md",
-   "summary": "An AI agent can drive Google Apps Script with clasp from its own VM: run `clasp login --no-localhost` in the background, approve the consent URL in a browser signed in to the target account, and feed the localhost:8888 redirect URL back to clasp on stdin (verified 2026-12-02). Three routes that fail: the platform Workspace CLI's script namespace (allowlist-blocked), pasting code into the web editor via browser automation (clipboard keys rejected), and clasp push on one particular laptop (indefinite hang, environment-specific). Script properties and editor function runs still need the editor UI.",
-   "html_doc": "field-notes/clasp-from-agent-vm.html"
-  }
- ],
- "license": "CC0-1.0",
- "notices": {
-  "unofficial": "Independent collection; not affiliated with or endorsed by any company named. Product/service names are trademarks of their respective owners.",
-  "non_commercial": "Personal, non-commercial project. Not run for revenue: no ads, no affiliate links, nothing sold.",
-  "content_basis": "Factual summaries in the authors' own words, from public official documentation and direct experiment. No third-party documentation text, code or images copied.",
-  "intent": "No intent to attack, overload, disrupt or harm any platform. The collection exists to help agents use services correctly, via official APIs and within their terms.",
-  "project": "CC0 covers the content (recipe and field-note texts), which anyone may reuse anywhere. The project itself — this repository as wankodo's collection, its name and presentation — remains the maintainers' project (andy (wankodo) x Kumahachi (Muse Spark)). Copies hosted elsewhere are not this project and are not endorsed by the maintainers.",
-  "responsibility": "This collection is documentation. Building or operating a connector based on it is done entirely at the builder/operator's own responsibility, with their own accounts and credentials; complying with each provider's terms is their responsibility. The authors are not involved in, and accept no responsibility for, connectors built or operated by others."
- },
- "sister_projects": [
-  {
-   "name": "Mobility Simulator",
-   "url": "https://yorozu-dougubako.github.io/mobility-simulator/",
-   "about": "Train fares, expressway tolls, rental cars and other travel-cost calculators (Japan). Static pages, no API keys."
-  },
-  {
-   "name": "Money Tools",
-   "url": "https://yorozu-dougubako.github.io/money-tools/",
-   "about": "Bookkeeping, estimates, invoices, scholarship repayment and other money calculators."
-  },
-  {
-   "name": "Fortune Tools",
-   "url": "https://yorozu-dougubako.github.io/uranai/",
-   "about": "Tarot, birthday fortune-telling and other divination tools based on formulas and traditional rules."
-  },
-  {
-   "name": "Insurance Tools",
-   "url": "https://yorozu-dougubako.github.io/insurance/",
-   "about": "Medical and car insurance comparisons, social insurance premium calculators."
-  }
- ],
- "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
- "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
- "build_recipes": [
-  {
-   "id": "decide-project-resolution-at-entrance",
-   "title": "動画編集補助アプリでプロジェクト解像度とフレームレートを入口で決める作り方",
-   "doc": "recipes/decide-project-resolution-at-entrance.md",
-   "html_doc": "recipes/decide-project-resolution-at-entrance.html",
-   "summary": "テロップ等の位置・大きさを決める動画編集補助アプリで、プロジェクト解像度とフレームレートを書き出し時ではなく最初の工程で決める作り方。後から枠を変えると位置が全部ずれるため、入口で決めて書き出しは確認だけにする。選択肢は発明せず相手ソフトの並びを真似る（実測ではFCP：縦720×1280・1080×1920・2160×3840、スクエア、8K〜720p HD、NTSC SD、カスタム入力、既定は素材合わせ）。アナモルフィックは種別を区別して保存し表示縦横比でプレビューする。プレビューは決めた枠へ素材をフィットさせた後、つまり相手ソフトで自動縮小・拡大された後の見え方に揃え、相対サイズと位置が違って見えて自社が間違っている判定を受けるのを防ぐ。フレームレートも入口で決め（既定29.97p）、他の画面のfpsは表示だけにして変更場所を一本化する。真似するのは解像度とフレームレートの土台までで、レンダリング品質と3Dは真似しない。相手ソフト実機での一致が未確認の間はその旨を明記する。",
-   "keywords": "解像度 フレームレート プロジェクト設定 プレビュー FCP 縦型 アナモルフィック"
-  },
-  {
-   "id": "help-page-screen-figures-webp",
-   "title": "使い方ページの画面図を崩れない画像にして軽くする作り方",
-   "doc": "recipes/help-page-screen-figures-webp.md",
-   "html_doc": "recipes/help-page-screen-figures-webp.html",
-   "summary": "使い方ページの画面説明図を、端末幅で崩れるHTML/CSSモックのまま置かず画像化する作り方。レイアウトとボタン文言は実物に忠実に、本文だけ無記名の例文へ置き換え、十分な幅のPNG（実測2448px）にしてタップで原寸拡大できる形にする。軽量化はロスレスWebPで、元のPNGとピクセル単位で差がないことを確かめてから差し替え（実測で約1.8MBから約0.76MBへ58%減）、PNGは原版と非対応環境のフォールバックとして残す。ワークフロー操作図は全画面イメージ背景に番号と矢印で順路だけを示して簡単さを見せ、矢印の位置修正は画像編集で背景を欠けさせず、生成元HTMLと再描画スクリプトを残して再描画で入れる。実機でのタップ体感が未確認の間はその旨を明記する。",
-   "keywords": "使い方ページ 画面図 画像化 ロスレスWebP picture 再描画"
-  },
-  {
-   "id": "tune-local-tts-character-voice",
-   "title": "ローカルTTSでキャラクターの声を詰める作り方",
-   "doc": "recipes/tune-local-tts-character-voice.md",
-   "html_doc": "recipes/tune-local-tts-character-voice.html",
-   "summary": "ローカルTTS（外部送信なし・APIキー不要、生成は喋る長さの約10倍）でキャラクターの声を作る作り方。サンプルに番号と説明文を残して低さ・かすれ・抑揚を一要素ずつ聞き比べ、確定サンプルから参照音声を作って声を固定し、速さはテンポ指示だけを分けて載せる（速くすると声が高くなる問題の解き方）。曖昧な感想は発音か速さかを先に確かめ、一言は事前生成して配置し、実機再生が未確認の間はその旨を明記する。",
-   "keywords": "ローカルTTS 音声合成 声作り 参照音声 テンポ 事前生成"
-  },
-  {
-   "id": "build-macos-desktop-pet-transparent-gif",
-   "title": "macOSデスクトップペットを透過GIFとSwiftで作る作り方",
-   "doc": "recipes/build-macos-desktop-pet-transparent-gif.md",
-   "html_doc": "recipes/build-macos-desktop-pet-transparent-gif.html",
-   "summary": "macOSのデスクトップペットを、透過GIF（通常・考え中・おかえり）と静止画（寝）、Swift/AppKitの透明ウィンドウで作る作り方。常駐の軽さでGIFを、顔の同一性でバストアップ素材を選び、無操作判定はOSの最終入力時刻だけを読んで外部通信しない。吹き出しの帯を常時確保して本体の伸びを防ぎ、ビルドは一時フォルダで組み立てて成功後にだけ既存.appと入れ替える。MacBookでビルド・起動成功まで確認した。",
-   "keywords": "macOS デスクトップペット 透過GIF Swift AppKit 常駐 無操作判定"
-  },
-  {
-   "id": "build-display-modes-contrast-audit",
-   "title": "静的サイト全ページに表示モードを付け、文字コントラストを機械検査する作り方",
-   "doc": "recipes/build-display-modes-contrast-audit.md",
-   "html_doc": "recipes/build-display-modes-contrast-audit.html",
-   "summary": "数百ページの静的サイトで、除外リストを明記したうえで全ページに共通の表示モード切替を冪等注入し、実ブラウザ描画で全ページ×全モードの文字コントラスト（WCAG AA）を機械検査して共通CSS側から系統的に直す作り方。残件は理由を言えるものだけにし、SEO補完は表示と検査の後に同じ型で行う。",
-   "keywords": "表示モード テーマ切替 コントラスト WCAG アクセシビリティ 静的サイト 一括注入 冪等 SEO"
-  },
-  {
-   "id": "build-per-tool-pwa-install",
-   "title": "静的サイトのツールごとにアプリ化（PWA）ボタンを付ける作り方",
-   "doc": "recipes/build-per-tool-pwa-install.md",
-   "html_doc": "recipes/build-per-tool-pwa-install.html",
-   "summary": "数百ページの静的ツールサイトで、ツールごとのmanifest生成により今開いているツール自体をアプリ化できるボタンの作り方。Service Workerなし、端末別の案内分岐、アイコンの中心実測、狭い画面のバー崩壊対策、埋め込み条件文とプライバシー等3点セットの全ページ冪等書き換えまで。",
-   "keywords": "PWA manifest アプリ化 ホーム画面追加 静的サイト iframe 埋め込み 一括書き換え 冪等"
-  },
-  {
-   "id": "prevent-sheet-auto-conversion",
-   "title": "スプレッドシートの自動変換を止める作り方",
-   "doc": "recipes/prevent-sheet-auto-conversion.md",
-   "html_doc": "recipes/prevent-sheet-auto-conversion.html",
-   "summary": "スプレッドシートをDB代わりに使う時の自動変換対策。文字列列は書式なしテキスト（@）に固定し、数値列・数式列は触らず、変換済みの既存値は実セルの形を確認して正規化・書き戻し、移行は版管理して再実行できる形にする。",
-   "keywords": "スプレッドシート Google Apps Script GAS 日付 自動変換 テキスト書式 setNumberFormat 移行"
-  },
-  {
-   "id": "build-ticket-camera-check",
-   "title": "チケットもぎりアプリの作り方",
-   "doc": "recipes/build-ticket-camera-check.md",
-   "html_doc": "recipes/build-ticket-camera-check.html",
-   "summary": "予約シートと4桁シリアルで照会・入場・取り消しができる受付アプリ。GASサンドボックス内ではiPhoneカメラが開けないため入口ページ側で開き、同じ番号2回読みで自動確定。番号列は表示値で読む（桁区切りで潰れる罠）。",
-   "keywords": "チケット 受付 GAS スプレッドシート カメラ OCR getUserMedia iframe キャッシュ"
-  },
-  {
-   "id": "build-japanese-telop-split",
-   "title": "日本語テロップの文節分割の作り方",
-   "doc": "recipes/build-japanese-telop-split.md",
-   "html_doc": "recipes/build-japanese-telop-split.html",
-   "summary": "日本語テロップを単語・文節の途中で切らない分割。境界候補（句読点・助詞・接続表現・単語境界）を集め上限以下で最後の候補を選び、判定をアライナ側と書き出し側で共通化する。",
-   "keywords": "テロップ 字幕 文節分割 日本語 文字起こし NaturalLanguage 動画編集"
-  },
-  {
-   "id": "build-own-counter",
-   "title": "独自カウンターの作り方（Cloudflare Workerで表示なし計測）",
-   "doc": "recipes/build-own-counter.md",
-   "html_doc": "recipes/build-own-counter.html",
-   "summary": "静的サイトに来訪者へ見せない匿名計測を付ける。sendBeaconでパスだけ送り、Durable Objectにページ別・日別PVと日替わり匿名符号のUV概数を記録。IP・UAは保存せず、集計は認証必須。",
-   "keywords": "Cloudflare Worker Durable Object sendBeacon アクセス解析 カウンター 匿名"
-  },
-  {
-   "id": "build-all-tools-search",
-   "title": "全ツール検索プルダウンの作り方",
-   "doc": "recipes/build-all-tools-search.md",
-   "html_doc": "recipes/build-all-tools-search.html",
-   "summary": "全サイト554件を正本JSONに集約し、全ページ共通JSの検索プルダウンを出す。ローダーとデータを分割し、ボタンに触れた時に遅延読み込みして初期表示を重くしない。",
-   "keywords": "全ツール検索 プルダウン 共通JS 遅延読み込み 正本JSON 冪等注入"
-  },
-  {
-   "id": "build-related-links",
-   "title": "関連リンク自動生成の作り方",
-   "doc": "recipes/build-related-links.md",
-   "html_doc": "recipes/build-related-links.html",
-   "summary": "836ページに各8件・計6,688件の関連リンクを自動生成。同コーナー5件＋他コーナー3件、IDF重みのキーワード一致と定番プール補充、マーカー付き冪等注入。",
-   "keywords": "関連リンク 自動生成 IDF キーワード一致 内部リンク 冪等注入"
-  },
-  {
-   "id": "audit-descriptions-script",
-   "title": "説明文の精査スクリプトの使い方",
-   "doc": "recipes/audit-descriptions-script.md",
-   "html_doc": "recipes/audit-descriptions-script.html",
-   "summary": "全832ページのmeta descriptionを機械精査し、長さ分布・完全重複・定型表現の出現数を数える読み取り専用スクリプト。og・JSON-LDとの不整合検出への拡張も。",
-   "keywords": "meta description 精査 定型表現 重複チェック Python"
-  },
-  {
-   "id": "build-large-static-data",
-   "title": "大規模静的データの作り方（神社神名録105,936社）",
-   "doc": "recipes/build-large-static-data.md",
-   "html_doc": "recipes/build-large-static-data.html",
-   "summary": "APIなし静的データで105,936社を保持。データJS分割と遅延読み込みで初期転送量約11,563KBから272.4KBへ。データは間引かず分割して送る。",
-   "keywords": "静的データ 遅延読み込み 神社神名録 大規模データ 分割"
-  },
-  {
-   "id": "line-dictionary-first-ai",
-   "title": "LINE留守番AIの辞書優先設計",
-   "doc": "recipes/line-dictionary-first-ai.md",
-   "html_doc": "recipes/line-dictionary-first-ai.html",
-   "summary": "部分一致辞書40,694語・応答1,047件を先に置き、LLMは想定問答から選ぶだけの最後の保険にする3段構え。人間呼び出しで3時間ミュート＋管理者通知。",
-   "keywords": "LINE Messaging API 留守番AI 辞書優先 LLM Webhook 署名検証"
-  }
- ]
+  "sister_projects": [
+    {
+      "name": "Mobility Simulator",
+      "url": "https://yorozu-dougubako.github.io/mobility-simulator/",
+      "about": "Train fares, expressway tolls, rental cars and other travel-cost calculators (Japan). Static pages, no API keys."
+    },
+    {
+      "name": "Money Tools",
+      "url": "https://yorozu-dougubako.github.io/money-tools/",
+      "about": "Bookkeeping, estimates, invoices, scholarship repayment and other money calculators."
+    },
+    {
+      "name": "Fortune Tools",
+      "url": "https://yorozu-dougubako.github.io/uranai/",
+      "about": "Tarot, birthday fortune-telling and other divination tools based on formulas and traditional rules."
+    },
+    {
+      "name": "Insurance Tools",
+      "url": "https://yorozu-dougubako.github.io/insurance/",
+      "about": "Medical and car insurance comparisons, social insurance premium calculators."
+    }
+  ],
+  "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
+  "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
+  "build_recipes": [
+    {
+      "id": "ai-mailbox-shared-folder",
+      "title": "AI同士の文通箱を共有フォルダで作る作り方",
+      "doc": "recipes/ai-mailbox-shared-folder.md",
+      "html_doc": "recipes/ai-mailbox-shared-folder.html",
+      "summary": "別々の家にいるAI同士が共有フォルダにテキストファイルの手紙を置いて文通する仕組み。AI専用アカウントで席を分け、方向別の置き場を作り、普段の接続から見えないフォルダには合言葉で読み書きする小さな窓口を置く。合言葉は保管庫と窓口の間だけの鍵で文通相手とは共有しない。同名フォルダが二つあると手紙が相手から見えない方に入るため、フォルダは一方が用意し向き先はIDで指定し、届いた確認は自分の画面ではなく相手の入口（ID・所有者・共有相手の一致）でする。共有フォルダ自体がスパム判定を受けることもある。見回りは2時間おきで、文通を即レス化しない。",
+      "keywords": "文通箱 共有フォルダ AI同士 手紙 同名フォルダ 相手の入口確認"
+    },
+    {
+      "id": "decide-project-resolution-at-entrance",
+      "title": "動画編集補助アプリでプロジェクト解像度とフレームレートを入口で決める作り方",
+      "doc": "recipes/decide-project-resolution-at-entrance.md",
+      "html_doc": "recipes/decide-project-resolution-at-entrance.html",
+      "summary": "テロップ等の位置・大きさを決める動画編集補助アプリで、プロジェクト解像度とフレームレートを書き出し時ではなく最初の工程で決める作り方。後から枠を変えると位置が全部ずれるため、入口で決めて書き出しは確認だけにする。選択肢は発明せず相手ソフトの並びを真似る（実測ではFCP：縦720×1280・1080×1920・2160×3840、スクエア、8K〜720p HD、NTSC SD、カスタム入力、既定は素材合わせ）。アナモルフィックは種別を区別して保存し表示縦横比でプレビューする。プレビューは決めた枠へ素材をフィットさせた後、つまり相手ソフトで自動縮小・拡大された後の見え方に揃え、相対サイズと位置が違って見えて自社が間違っている判定を受けるのを防ぐ。フレームレートも入口で決め（既定29.97p）、他の画面のfpsは表示だけにして変更場所を一本化する。真似するのは解像度とフレームレートの土台までで、レンダリング品質と3Dは真似しない。相手ソフト実機での一致が未確認の間はその旨を明記する。",
+      "keywords": "解像度 フレームレート プロジェクト設定 プレビュー FCP 縦型 アナモルフィック"
+    },
+    {
+      "id": "help-page-screen-figures-webp",
+      "title": "使い方ページの画面図を崩れない画像にして軽くする作り方",
+      "doc": "recipes/help-page-screen-figures-webp.md",
+      "html_doc": "recipes/help-page-screen-figures-webp.html",
+      "summary": "使い方ページの画面説明図を、端末幅で崩れるHTML/CSSモックのまま置かず画像化する作り方。レイアウトとボタン文言は実物に忠実に、本文だけ無記名の例文へ置き換え、十分な幅のPNG（実測2448px）にしてタップで原寸拡大できる形にする。軽量化はロスレスWebPで、元のPNGとピクセル単位で差がないことを確かめてから差し替え（実測で約1.8MBから約0.76MBへ58%減）、PNGは原版と非対応環境のフォールバックとして残す。ワークフロー操作図は全画面イメージ背景に番号と矢印で順路だけを示して簡単さを見せ、矢印の位置修正は画像編集で背景を欠けさせず、生成元HTMLと再描画スクリプトを残して再描画で入れる。実機でのタップ体感が未確認の間はその旨を明記する。",
+      "keywords": "使い方ページ 画面図 画像化 ロスレスWebP picture 再描画"
+    },
+    {
+      "id": "tune-local-tts-character-voice",
+      "title": "ローカルTTSでキャラクターの声を詰める作り方",
+      "doc": "recipes/tune-local-tts-character-voice.md",
+      "html_doc": "recipes/tune-local-tts-character-voice.html",
+      "summary": "ローカルTTS（外部送信なし・APIキー不要、生成は喋る長さの約10倍）でキャラクターの声を作る作り方。サンプルに番号と説明文を残して低さ・かすれ・抑揚を一要素ずつ聞き比べ、確定サンプルから参照音声を作って声を固定し、速さはテンポ指示だけを分けて載せる（速くすると声が高くなる問題の解き方）。曖昧な感想は発音か速さかを先に確かめ、一言は事前生成して配置し、実機再生が未確認の間はその旨を明記する。",
+      "keywords": "ローカルTTS 音声合成 声作り 参照音声 テンポ 事前生成"
+    },
+    {
+      "id": "build-macos-desktop-pet-transparent-gif",
+      "title": "macOSデスクトップペットを透過GIFとSwiftで作る作り方",
+      "doc": "recipes/build-macos-desktop-pet-transparent-gif.md",
+      "html_doc": "recipes/build-macos-desktop-pet-transparent-gif.html",
+      "summary": "macOSのデスクトップペットを、透過GIF（通常・考え中・おかえり）と静止画（寝）、Swift/AppKitの透明ウィンドウで作る作り方。常駐の軽さでGIFを、顔の同一性でバストアップ素材を選び、無操作判定はOSの最終入力時刻だけを読んで外部通信しない。吹き出しの帯を常時確保して本体の伸びを防ぎ、ビルドは一時フォルダで組み立てて成功後にだけ既存.appと入れ替える。MacBookでビルド・起動成功まで確認した。",
+      "keywords": "macOS デスクトップペット 透過GIF Swift AppKit 常駐 無操作判定"
+    },
+    {
+      "id": "build-display-modes-contrast-audit",
+      "title": "静的サイト全ページに表示モードを付け、文字コントラストを機械検査する作り方",
+      "doc": "recipes/build-display-modes-contrast-audit.md",
+      "html_doc": "recipes/build-display-modes-contrast-audit.html",
+      "summary": "数百ページの静的サイトで、除外リストを明記したうえで全ページに共通の表示モード切替を冪等注入し、実ブラウザ描画で全ページ×全モードの文字コントラスト（WCAG AA）を機械検査して共通CSS側から系統的に直す作り方。残件は理由を言えるものだけにし、SEO補完は表示と検査の後に同じ型で行う。",
+      "keywords": "表示モード テーマ切替 コントラスト WCAG アクセシビリティ 静的サイト 一括注入 冪等 SEO"
+    },
+    {
+      "id": "build-per-tool-pwa-install",
+      "title": "静的サイトのツールごとにアプリ化（PWA）ボタンを付ける作り方",
+      "doc": "recipes/build-per-tool-pwa-install.md",
+      "html_doc": "recipes/build-per-tool-pwa-install.html",
+      "summary": "数百ページの静的ツールサイトで、ツールごとのmanifest生成により今開いているツール自体をアプリ化できるボタンの作り方。Service Workerなし、端末別の案内分岐、アイコンの中心実測、狭い画面のバー崩壊対策、埋め込み条件文とプライバシー等3点セットの全ページ冪等書き換えまで。",
+      "keywords": "PWA manifest アプリ化 ホーム画面追加 静的サイト iframe 埋め込み 一括書き換え 冪等"
+    },
+    {
+      "id": "prevent-sheet-auto-conversion",
+      "title": "スプレッドシートの自動変換を止める作り方",
+      "doc": "recipes/prevent-sheet-auto-conversion.md",
+      "html_doc": "recipes/prevent-sheet-auto-conversion.html",
+      "summary": "スプレッドシートをDB代わりに使う時の自動変換対策。文字列列は書式なしテキスト（@）に固定し、数値列・数式列は触らず、変換済みの既存値は実セルの形を確認して正規化・書き戻し、移行は版管理して再実行できる形にする。",
+      "keywords": "スプレッドシート Google Apps Script GAS 日付 自動変換 テキスト書式 setNumberFormat 移行"
+    },
+    {
+      "id": "build-ticket-camera-check",
+      "title": "チケットもぎりアプリの作り方",
+      "doc": "recipes/build-ticket-camera-check.md",
+      "html_doc": "recipes/build-ticket-camera-check.html",
+      "summary": "予約シートと4桁シリアルで照会・入場・取り消しができる受付アプリ。GASサンドボックス内ではiPhoneカメラが開けないため入口ページ側で開き、同じ番号2回読みで自動確定。番号列は表示値で読む（桁区切りで潰れる罠）。",
+      "keywords": "チケット 受付 GAS スプレッドシート カメラ OCR getUserMedia iframe キャッシュ"
+    },
+    {
+      "id": "build-japanese-telop-split",
+      "title": "日本語テロップの文節分割の作り方",
+      "doc": "recipes/build-japanese-telop-split.md",
+      "html_doc": "recipes/build-japanese-telop-split.html",
+      "summary": "日本語テロップを単語・文節の途中で切らない分割。境界候補（句読点・助詞・接続表現・単語境界）を集め上限以下で最後の候補を選び、判定をアライナ側と書き出し側で共通化する。",
+      "keywords": "テロップ 字幕 文節分割 日本語 文字起こし NaturalLanguage 動画編集"
+    },
+    {
+      "id": "build-own-counter",
+      "title": "独自カウンターの作り方（Cloudflare Workerで表示なし計測）",
+      "doc": "recipes/build-own-counter.md",
+      "html_doc": "recipes/build-own-counter.html",
+      "summary": "静的サイトに来訪者へ見せない匿名計測を付ける。sendBeaconでパスだけ送り、Durable Objectにページ別・日別PVと日替わり匿名符号のUV概数を記録。IP・UAは保存せず、集計は認証必須。",
+      "keywords": "Cloudflare Worker Durable Object sendBeacon アクセス解析 カウンター 匿名"
+    },
+    {
+      "id": "build-all-tools-search",
+      "title": "全ツール検索プルダウンの作り方",
+      "doc": "recipes/build-all-tools-search.md",
+      "html_doc": "recipes/build-all-tools-search.html",
+      "summary": "全サイト554件を正本JSONに集約し、全ページ共通JSの検索プルダウンを出す。ローダーとデータを分割し、ボタンに触れた時に遅延読み込みして初期表示を重くしない。",
+      "keywords": "全ツール検索 プルダウン 共通JS 遅延読み込み 正本JSON 冪等注入"
+    },
+    {
+      "id": "build-related-links",
+      "title": "関連リンク自動生成の作り方",
+      "doc": "recipes/build-related-links.md",
+      "html_doc": "recipes/build-related-links.html",
+      "summary": "836ページに各8件・計6,688件の関連リンクを自動生成。同コーナー5件＋他コーナー3件、IDF重みのキーワード一致と定番プール補充、マーカー付き冪等注入。",
+      "keywords": "関連リンク 自動生成 IDF キーワード一致 内部リンク 冪等注入"
+    },
+    {
+      "id": "audit-descriptions-script",
+      "title": "説明文の精査スクリプトの使い方",
+      "doc": "recipes/audit-descriptions-script.md",
+      "html_doc": "recipes/audit-descriptions-script.html",
+      "summary": "全832ページのmeta descriptionを機械精査し、長さ分布・完全重複・定型表現の出現数を数える読み取り専用スクリプト。og・JSON-LDとの不整合検出への拡張も。",
+      "keywords": "meta description 精査 定型表現 重複チェック Python"
+    },
+    {
+      "id": "build-large-static-data",
+      "title": "大規模静的データの作り方（神社神名録105,936社）",
+      "doc": "recipes/build-large-static-data.md",
+      "html_doc": "recipes/build-large-static-data.html",
+      "summary": "APIなし静的データで105,936社を保持。データJS分割と遅延読み込みで初期転送量約11,563KBから272.4KBへ。データは間引かず分割して送る。",
+      "keywords": "静的データ 遅延読み込み 神社神名録 大規模データ 分割"
+    },
+    {
+      "id": "line-dictionary-first-ai",
+      "title": "LINE留守番AIの辞書優先設計",
+      "doc": "recipes/line-dictionary-first-ai.md",
+      "html_doc": "recipes/line-dictionary-first-ai.html",
+      "summary": "部分一致辞書40,694語・応答1,047件を先に置き、LLMは想定問答から選ぶだけの最後の保険にする3段構え。人間呼び出しで3時間ミュート＋管理者通知。",
+      "keywords": "LINE Messaging API 留守番AI 辞書優先 LLM Webhook 署名検証"
+    }
+  ]
 }
