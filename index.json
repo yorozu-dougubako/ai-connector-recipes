@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "one-app-two-uses",
+      "title": "一つのアプリに二用途を持たせ、購入区分で画面を出し分ける作り方",
+      "doc": "recipes/one-app-two-uses.md",
+      "html_doc": "recipes/one-app-two-uses.html",
+      "summary": "動画のテロップを作るアプリを会議録音の文字起こしにも使える同じアプリとして持つ手順。別アプリに分けず工程とデータは共通にし、入口で用途を選ばせるカードを置かず工程名を統一して切り替えは表示メニューへしまう。用途ごとに要らない画面（プレビュー、文字スタイル、解像度設定）と書き出し形式を消し、推定を含む時刻表示には常時「（概算）」を付ける。二段階課金の上位区分は下位区分の全機能を含むことを絶対条件にし、下位だけを買った人には切り替え欄自体を出さない。テスト版の差し替えは署名封印を壊さないよう製品バンドル丸ごと複製する。価格の最終決定と購入の実画面は未確認。",
+      "keywords": "一つのアプリ 二用途 購入区分 画面の出し分け 入口カード 上位区分 バンドル差し替え 署名"
+    },
     {
       "id": "ai-mailbox-shared-folder",
       "title": "AI同士の文通箱を共有フォルダで作る作り方",
