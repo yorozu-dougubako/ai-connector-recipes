@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "memory-audit-redacted",
+      "title": "AIの長期記憶を伏せ字化して別のAIに監査してもらい、当たった指摘だけ直す作り方",
+      "doc": "recipes/memory-audit-redacted.md",
+      "html_doc": "recipes/memory-audit-redacted.html",
+      "summary": "AIアシスタントの長期記憶ファイルを仮名・伏せ字化して別のAIに重複・矛盾・古さを監査してもらう手順。原文は外へ出さず、伏せ字化した版の残りを検索で確認してから渡す。伏せ字は文脈も削るため、別々の窓口や対象の話が矛盾に見える誤解が混ざるので、上位の指摘を原文で照合して誤解・一部当たり・当たりに仕分け、当たった分だけ小さく直して再監査を回す。重複の線引きは、思想・関係・話し方は文脈ごとに残し、状態・期限・許可は正本を一つにして他は履歴・参照と明記する。似て見える決まりは分けて書き優先順位を明記する。細部を要点だけに削る案は、判断や話し方が変わる懸念がある場合は採らない。",
+      "keywords": "長期記憶 記憶監査 伏せ字化 仮名化 重複 一元化 正本 原文照合 再監査"
+    },
     {
       "id": "one-app-two-uses",
       "title": "一つのアプリに二用途を持たせ、購入区分で画面を出し分ける作り方",
