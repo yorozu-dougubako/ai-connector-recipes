@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.github.io/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "app-store-first-upload",
+      "title": "Macアプリを初めてApp Storeへ上げる作り方（Archive・署名・無効なシンボリックリンクの落とし穴まで）",
+      "doc": "recipes/app-store-first-upload.md",
+      "html_doc": "recipes/app-store-first-upload.html",
+      "summary": "自作のMacアプリを初めてApp Storeで売るための、開発者登録から販売手続き、Archive、アップロード、受け付け側の検査結果確認までの手順。登録は申請直後に保留になることがあるので完了確認してから有料契約・税務・銀行・少額事業者プログラム申請・課金商品登録へ進む。商品IDに使えない文字があると登録時に変わるため、登録済みの実物をコードへ合わせ直す。紹介ページの画面画像は無記名ダミープロジェクトをアプリ自身に描かせて撮り、元のプロジェクトは退避して戻す。Intelを切って宛先をApple siliconのみにしても依存パッケージがIntel向け部品を作ろうとして使えない型でArchiveが落ちることがあり、互換部品で通す。個人用チーム署名のままでは販売用にアップロードできず、登録済みチームが出ない場合はサインインし直して再Archiveする。アップロード後は検査結果がメールで来ることがあり、同梱フレームワーク内の無効なシンボリックリンクを指摘されたら直してビルド番号を上げて上げ直し、ビルド一覧に現れるまで確認する。",
+      "keywords": "App Store Macアプリ Archive 署名 Personal Team ITMS-90332 シンボリックリンク 依存パッケージ Float16 課金商品"
+    },
     {
       "id": "memory-audit-redacted",
       "title": "AIの長期記憶を伏せ字化して別のAIに監査してもらい、当たった指摘だけ直す作り方",
