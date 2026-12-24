@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "app-store-review-submitted",
+      "title": "Macアプリの課金をTestFlightで確認して審査へ出す作り方（購入シートが出ない・無料範囲の穴まで）",
+      "doc": "recipes/app-store-review-submitted.md",
+      "html_doc": "recipes/app-store-review-submitted.html",
+      "summary": "課金付きMacアプリを掲載情報入力からTestFlight購入確認、審査提出まで進める手順。説明文・画面画像・カテゴリ・年齢区分・プライバシー申告・配信地域・手動リリースを入力し、修正済みビルドをバージョンのビルドとして選択して保存する。輸出コンプライアンスは自前暗号化なしの形で申告し、次回用にプロジェクト設定へ申告キーを入れる。課金商品ごとに審査用画面画像とメモを付け、審査用メモは日英で用意する。TestFlightで購入シートが出ず処理中で止まる場合は、画面の文脈なしの購入呼び出しを疑い、PurchaseAction経由で画面の文脈と一緒に呼ぶ形へ直す。購入シートは画面確認側に映らないことがあるため、実機で押す本人の画面で確認する。価格の通貨表示ずれは再起動で戻ることがある。無料範囲を書き出し制限だけにすると画面コピーで全文が取れるため、認識自体を冒頭1分だけ回す入口制限にする。最終ビルドと課金商品を一緒に審査へ提出し、販売開始は手動保留にする。dSYM同梱忘れは警告で済むがチェック項目化する。",
+      "keywords": "App Store StoreKit PurchaseAction TestFlight Sandbox 購入シート 無料範囲 審査提出 手動リリース dSYM 輸出コンプライアンス"
+    },
     {
       "id": "app-store-first-upload",
       "title": "Macアプリを初めてApp Storeへ上げる作り方（Archive・署名・無効なシンボリックリンクの落とし穴まで）",

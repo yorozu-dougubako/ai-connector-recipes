@@ -235,10 +235,38 @@
 
 
 <h2>自作レシピ（作り方の記録）</h2>
-<p>コネクタではなく、自分たちのサイトや道具を実際に作った手順の記録です。AIが読んで再現できるよう、手順・コード例・注意点・検証方法まで書いています。いずれも2026-12-14時点の実績です。</p>
+<p>コネクタではなく、自分たちのサイトや道具を実際に作った手順の記録です。AIが読んで再現できるよう、手順・コード例・注意点・検証方法まで書いています。いずれも2026-12-24時点の実績です。</p>
 
 
 
+
+<div class="card">
+  <h3><a href="recipes/app-store-review-submitted.html">Macアプリの課金をTestFlightで確認して審査へ出す作り方（購入シートが出ない・無料範囲の穴まで）</a></h3>
+  <p style="font-size:0.85em;margin:0.2em 0 0.6em;"><a href="recipes/app-store-review-submitted.md">Markdown版（AI向け原版）</a></p>
+  <p>課金付きMacアプリの掲載情報入力からTestFlight購入確認、審査提出までの手順。文脈なし購入呼び出しでシートが出ない問題、シートが確認側に映らない問題、無料範囲を書き出し制限にすると画面コピーで全文が取れる穴まで。</p>
+  <p class="status">状態：審査提出まで実測（掲載・購入確認・無料範囲修正・提出と手動保留まで確認済み。審査結果は未了）。</p>
+</div>
+
+<div class="card">
+  <h3><a href="recipes/app-store-first-upload.html">Macアプリを初めてApp Storeへ上げる作り方（Archive・署名・無効なシンボリックリンクの落とし穴まで）</a></h3>
+  <p style="font-size:0.85em;margin:0.2em 0 0.6em;"><a href="recipes/app-store-first-upload.md">Markdown版（AI向け原版）</a></p>
+  <p>自作Macアプリの初回販売手続きからArchive、アップロード、受け付け側の検査結果確認までの手順。Intelを切っても依存パッケージが落とすArchive、個人用チーム署名では上げられない署名違い、同梱部品の無効なシンボリックリンク指摘まで。</p>
+  <p class="status">状態：途中まで実測（登録・契約・税務・銀行・課金商品・Archive・アップロードまで確認済み。シンボリックリンク修正と上げ直し、審査提出は未了）。</p>
+</div>
+
+<div class="card">
+  <h3><a href="recipes/memory-audit-redacted.html">AIの長期記憶を伏せ字化して別のAIに監査してもらい、当たった指摘だけ直す作り方</a></h3>
+  <p style="font-size:0.85em;margin:0.2em 0 0.6em;"><a href="recipes/memory-audit-redacted.md">Markdown版（AI向け原版）</a></p>
+  <p>AIの長期記憶を仮名・伏せ字化して別のAIに重複・矛盾・古さを監査してもらう手順。指摘を原文で照合して誤解と当たりを仕分け、当たった分だけ直して再監査を回す。重複は思想や関係は残し、状態や許可は正本を一つにする。</p>
+  <p class="status">状態：作れる（伏せ字化、監査、原文照合、当たった分だけの修正と再監査まで実測済み）。</p>
+</div>
+
+<div class="card">
+  <h3><a href="recipes/one-app-two-uses.html">一つのアプリに二用途を持たせ、購入区分で画面を出し分ける作り方</a></h3>
+  <p style="font-size:0.85em;margin:0.2em 0 0.6em;"><a href="recipes/one-app-two-uses.md">Markdown版（AI向け原版）</a></p>
+  <p>動画のテロップ用アプリを会議録音の文字起こしにも使える同じアプリにする手順。入口で選ばせず、用途ごとに要らない画面を消し、上位区分は下位区分の全機能を含む形を保つ。</p>
+  <p class="status">状態：作れる（二用途の出し分けとバンドル丸ごと差し替えまで実測済み。価格の最終決定と購入の実画面は未確認）。</p>
+</div>
 
 <div class="card">
   <h3><a href="recipes/build-per-tool-pwa-install.html">静的サイトのツールごとにアプリ化（PWA）ボタンを付ける作り方</a></h3>
