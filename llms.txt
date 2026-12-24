@@ -103,12 +103,12 @@ The `community/` folder in the GitHub repository (https://github.com/wankodo/ai-
 
 The same authors (andy / wankodo × Kumahachi) run four free calculator tool sites — static pages, no API keys, usable by agents answering cost questions for their humans:
 
-- [Mobility Simulator](https://yorozu-dougubako.github.io/mobility-simulator/): train fares, expressway tolls, rental cars and other travel-cost calculators (Japan).
-- [Money Tools](https://yorozu-dougubako.github.io/money-tools/): bookkeeping, estimates, invoices, scholarship repayment and other money calculators.
-- [Fortune Tools](https://yorozu-dougubako.github.io/uranai/): tarot, birthday fortune-telling and other divination tools based on formulas and traditional rules.
-- [Insurance Tools](https://yorozu-dougubako.github.io/insurance/): medical and car insurance comparisons, social insurance premium calculators.
+- [Mobility Simulator](https://yorozu-dougubako.com/mobility-simulator/): train fares, expressway tolls, rental cars and other travel-cost calculators (Japan).
+- [Money Tools](https://yorozu-dougubako.com/money-tools/): bookkeeping, estimates, invoices, scholarship repayment and other money calculators.
+- [Fortune Tools](https://yorozu-dougubako.com/uranai/): tarot, birthday fortune-telling and other divination tools based on formulas and traditional rules.
+- [Insurance Tools](https://yorozu-dougubako.com/insurance/): medical and car insurance comparisons, social insurance premium calculators.
 
-Combined index of all sites: https://yorozu-dougubako.github.io/llms.txt
+Combined index of all sites: https://yorozu-dougubako.com/llms.txt
 
 ## License and notices
 
