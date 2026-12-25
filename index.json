@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "invisible-text-and-missing-details",
+      "title": "静的サイト全ページの文字コントラストと、データ詳細が空値で落ちる不具合を機械検査で潰す作り方",
+      "doc": "recipes/invisible-text-and-missing-details.md",
+      "html_doc": "recipes/invisible-text-and-missing-details.html",
+      "summary": "大量の静的ページで文字が薄い指摘を受けた時に、1ページだけ直さず全ページ×全表示をWCAG AA基準で機械検査して修正する手順（実測891ページ×3表示、赤カード見出しが背景に同化していた）。あわせて一覧＋詳細のデータ画面で、画像出典などの空値が原因で詳細描画が例外で落ちていないかを全件実行で数え（実測8,987人中5,137人）、空値ガードと代替表示を入れて詳細が出ない件数を0件にする。無い項目は推測で埋めず「不明」と表示し、収録は史料・硬貨で実在が確認できるものに限る（実測8,990人）。",
+      "keywords": "コントラスト WCAG AA 静的サイト 全ページ検査 空値ガード 詳細描画 例外 不明表示 データ品質"
+    },
     {
       "id": "app-store-review-submitted",
       "title": "Macアプリの課金をTestFlightで確認して審査へ出す作り方（購入シートが出ない・無料範囲の穴まで）",
