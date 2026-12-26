@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "shop-name-voice",
+      "title": "屋号ドメインの受信専用メールを送信可能にし、宣伝記事に実画面を入れて出す作り方",
+      "doc": "recipes/shop-name-voice.md",
+      "html_doc": "recipes/shop-name-voice.html",
+      "summary": "独自ドメインのサポート用アドレスが転送受信だけの受信専用になっている時に、無料枠の送信サービス（実測Resend）とDNS認証レコード、普段のメール画面の送信元設定を組み合わせてその名前で返信できる窓口にする手順。認証レコードはドメインごとに値が違うため、打ち間違いドメイン用の鍵では検証が通らず、正しいドメインを追加してレコードを差し替える。別ブランドのアドレスを同じドメインに作ると名前が紐づくため、屋号を分けるならドメインも分ける。屋号名義の宣伝記事には文字だけでなく実際の画面スクリーンショットを見出し画像として入れ、次回分は下書きとスクショをセットで用意してじわじわ出す。審査待ちの掲載URLは審査を取り下げずに編集できる範囲だけ直し、反映時期が不明な項目は不明のまま記録する。",
+      "keywords": "サポートメール 送信可能 Resend DKIM SPF DMARC Gmail送信元 屋号 note 宣伝 実画面スクリーンショット 審査中 メタ情報"
+    },
     {
       "id": "invisible-text-and-missing-details",
       "title": "静的サイト全ページの文字コントラストと、データ詳細が空値で落ちる不具合を機械検査で潰す作り方",
