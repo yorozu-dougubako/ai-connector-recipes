@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "kumahachi-room-rig",
+      "title": "画像から3D生成したキャラクターに自動リグで骨を入れ、部屋でポーズさせる作り方",
+      "doc": "recipes/kumahachi-room-rig.md",
+      "html_doc": "recipes/kumahachi-room-rig.html",
+      "summary": "手組み3Dモデルの造形限界を超えるため、キャラクターの正面全身画像から外部サービスでGLBを生成し（実測imageto3d.comで無料、約4.8MB）、無料の自動リグ（実測Marrow）で骨22本を入れてジオラマ型の部屋で歩行や各行動のポーズをボーン回転で付ける手順。生成前にダウンロードまで無料か確かめる（別候補はGLBダウンロードが有料プラン必須だった）。簡略化された小物を付け足すと二重になるため残す方を一つに決め、テクスチャーは圧縮前の約4.9MB・2048pxへ戻す。座布団に乗る・布団に埋まらない接触と、スマホや湯呑みを掌で受ける向きを実画面で見て、自動リグのずれた関節マーカーは調整する。読み込み失敗時の手組みモデル表示も残す。1本10秒までの動画生成では単体クリップを出しつなぎは人が行い、決め画をアンカーとして保管する。Kling AIのFirst frameはJPGとPNGのみでwebpは拒否されるため先に変換し、画像なし生成を先に走らせてクレジットを消費しない。",
+      "keywords": "画像から3D生成 GLB imageto3d 自動リグ Marrow 骨格 ボーン ポーズ テクスチャー 2048px 接触 掌 動画生成 10秒 Kling First frame webp クレジット"
+    },
     {
       "id": "shop-name-voice",
       "title": "屋号ドメインの受信専用メールを送信可能にし、宣伝記事に実画面を入れて出す作り方",
