@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "room-postprocessing-fallback",
+      "title": "WebGLのジオラマ部屋にポストプロセス演出を入れ、実機で消えたら軽量化と自動復旧で戻す作り方",
+      "doc": "recipes/room-postprocessing-fallback.md",
+      "html_doc": "recipes/room-postprocessing-fallback.html",
+      "summary": "ブラウザWebGLのジオラマ型3D部屋に「本物っぽくする12項目」から合う10項目だけを選んで入れる手順（夕方・夜の環境マップによるHDRI反射、窓の光の柱の塵と窯の火の粉のパーティクル、既存テクスチャから焼くノーマル／粗さマップ、ソフトシャドウと接地影、釉薬のクリアコート等のPBR・反射、窯の火や電球だけ滲むブルーム、窓とランプのボリューメトリックライト、最終段のカラーグレーディング。サブサーフェス・スキャタリングは既存の寄せ方で足りるため追加せず、モーションブラーは細部をぼかすため外す）。演出追加直後に実機で画面が消えた場合は、実機だけが通る高品質経路がGPUメモリを圧迫してWebGLコンテキストが落ちた形を疑う。解像度上限・MSAA・スマホ影を軽量化し、HalfFloat描画可否を先に確認し、コンテキスト喪失時の自動復旧と真っ白検知時の段階フォールバックを入れて、実機で再表示を確認する。",
+      "keywords": "WebGL ジオラマ ポストプロセス HDRI パーティクル ブルーム ボリューメトリックライト カラーグレーディング PBR ノーマルマップ ソフトシャドウ GPUメモリ コンテキスト喪失 自動復旧 フォールバック HalfFloat MSAA 軽量化 実機"
+    },
     {
       "id": "kumahachi-room-rig",
       "title": "画像から3D生成したキャラクターに自動リグで骨を入れ、部屋でポーズさせる作り方",
