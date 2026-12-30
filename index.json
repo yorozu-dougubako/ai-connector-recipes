@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "pv-counter-silent-zero",
+      "title": "ドメイン移行後にPVが0表示になったら、まず計測側の許可リストを疑う作り方",
+      "doc": "recipes/pv-counter-silent-zero.md",
+      "html_doc": "recipes/pv-counter-silent-zero.html",
+      "summary": "独自ドメイン移行後に独自カウンターのPVが0表示のまま止まった実例の切り分け手順。原因は送信元ドメインの許可リストが旧ドメインのままで、新ドメインからの計測送信が全部403で弾かれていたこと。ページ表示は正常でも計測送信だけが黙って失敗する形を、移行日を境目に特定し、許可リストへ新ドメインを足してデプロイし直し、テスト送信が当日の分として1件入ることで復旧を証明する。独立したアクセス解析と突き合わせると実際には人が来ており、0表示は実態ではなく計測側の故障だった。物差しを二つ持つためアクセス解析を読み取り専用スコープで接続し、OAuth同意画面のブランディングを埋めて公開設定まで済ませ、認可が短期間で切れる状態を解消する所まで。",
+      "keywords": "ドメイン移行 PV 0表示 カウンター 許可リスト allowlist 403 計測 アクセス解析 突き合わせ 読み取り専用 OAuth 公開設定 analytics"
+    },
     {
       "id": "remote-mac-upload-watch",
       "title": "遠くにあるMacのアップロードをAIに見回らせる作り方（画面確認・完了判定・未完了の切り分け）",
