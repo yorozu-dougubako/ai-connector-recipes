@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "ane-monitor-first-day",
+      "title": "MacのNeural Engineの働きをsudoなしで測る作り方（IOReport探査プローブから常駐モニターまで）",
+      "doc": "recipes/ane-monitor-first-day.md",
+      "html_doc": "recipes/ane-monitor-first-day.html",
+      "summary": "MacのNeural Engineが実際に働いているかを見たい所から、公開APIに無い使用率・電力を非公開のIOReportで測れる形にした実例。まず実機で読めるチャンネルを棚卸しする探査プローブ（inventoryとsample、sudoなし、結果はテキスト保存）を作り、空転時と負荷時で比べる。実測した機種では活動割合のチャンネルも電力モデル側の項目も無かったが、電力カウンタのNeural Engine項目（mJ、0.5秒更新、音声認識実行中は約6.2W換算）とメモリ転送量（読み約30GB/s・書き約12GB/s）がsudoなしで読めた。パーセント表示は捏造せず、電力はモデル推定値・転送量とメモリ保持量は実測と分けて表示する。その日のうちに常時前面の小窓＋メニューバー常駐のモニターアプリ（推移グラフ、プロセス別メモリ上位、CSV記録）を組み、空転0.00Wから稼働への切り替わりを実画面で確認した。メディアエンジン（映像エンコード／デコード）も同じ探査で電力・転送量が読めることを確かめ、桁違いの線をそれぞれの最大値で高さ合わせして重ねる表示を用意した（実画面確認は未了）。非公開APIのためApp Storeでは配れず直接配布になること、macOS更新や機種で数字が取れなくなる可能性を明記することまで。",
+      "keywords": "Neural Engine ANE Mac IOReport 非公開API 探査プローブ 電力カウンタ 転送量 sudoなし メニューバー常駐 モニター メディアエンジン 推定値 実測"
+    },
     {
       "id": "pv-counter-silent-zero",
       "title": "ドメイン移行後にPVが0表示になったら、まず計測側の許可リストを疑う作り方",
