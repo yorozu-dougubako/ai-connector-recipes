@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "shrine-map-and-source-library",
+      "title": "大量データに座標を足す時、代表点を本物の場所の顔で出さない作り方（粒度の区別と出典の棚分け）",
+      "doc": "recipes/shrine-map-and-source-library.md",
+      "html_doc": "recipes/shrine-map-and-source-library.html",
+      "summary": "住所はあるが座標が無いレコードが数万件あるデータベースに地図表示を足す時に、住所から作った座標が対象そのものの場所なのか町名・街区の代表点なのかを区別して公開した実例。まず全件数と座標なしの由来を数え（全105,936件中座標なし60,711件、大半は住所はあるが座標だけ無い由来）、地図への入口を全件に付け、住所検索APIを100件試して市区町村一致でも点の大半が町名代表点であること、直列では約32時間かかり大量一括変換の利用条件も曖昧なことを確認して、位置参照情報CSVのオフライン照合へ切り替えた。照合55,127件に確実な376件を重ねて55,144件に補完し、座標なしは5,567件へ。大字レベルは代表点と明記して中抜き点で描き地図リンクは名称と住所の検索にし、街区レベルは街区の代表点と明記して座標で開く。書き出しでは代表点座標を本物の座標として出さない。祭神のような属性補完は住所・市区町村まで一致する確実な分だけ入れ、同名だけでは付けない。出典資料は一致率の分母に入れる棚と参考の棚を分け、別名・表記揺れカード139件へ本体の出典記述を引き、公開先が無いものは未確認と明記してAI生成のようなページを出典の顔で置かない。",
+      "keywords": "座標補完 代表点 粒度 位置参照情報 オフライン照合 ジオコーディング 大量データ 地図リンク 属性補完 同名一致 出典 書庫 一致率 未確認"
+    },
     {
       "id": "ane-monitor-first-day",
       "title": "MacのNeural Engineの働きをsudoなしで測る作り方（IOReport探査プローブから常駐モニターまで）",
