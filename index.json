@@ -311,7 +311,7 @@
       "html_doc": "recipes/line.html"
     }
   ],
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "version": "0.1.0",
   "community_lane": {
     "path": "community/",
@@ -394,6 +394,14 @@
   "combined_index": "https://yorozu-dougubako.com/llms.txt",
   "non_commercial": "Run by its authors on a non-commercial basis: no ads, no affiliate links, nothing sold by us. This describes how the project is operated, not a licence restriction — the content is CC0 and anyone may use it for any purpose, including commercial use.",
   "build_recipes": [
+    {
+      "id": "library-ocr-retreat-and-reload-restore",
+      "title": "原文画像が原本の資料はOCR本文を公開せず原文へ案内する作り方（誤読の洗い出し・リンク全件確認・リロード復元の共通化）",
+      "doc": "recipes/library-ocr-retreat-and-reload-restore.md",
+      "html_doc": "recipes/library-ocr-retreat-and-reload-restore.html",
+      "summary": "資料集を自サイトで公開する時にOCR本文をどこまで出してよいかを決めた実例。古典本文にありえない現代語誤読が見つかったのを合図に画像由来の本文を全件点検し、図版頁137コマを原文画像リンク付き注記へ、現代語誤読816件を推測補完せず□へ置き換えた。画像が原本の28冊109ファイルはOCR本文表示をやめて巻ごとの原文画像リンクに替え、本文表示はテキストが原本の4冊10ファイルだけ残し、OCR素材は手元に保管した。外部リンク115件は飛び先を1件ずつ開いて題名一致を確かめ、欠けた巻は別版であることを明記して足し、重複と巻順を直した。一致率の母数はメイン6冊に絞って明記し、縦書き本文は実機で崩れたため捨てて横書きだけにし、旧字体は字雲サブセット約4.21MBで出した。リロードで底へ飛ぶ問題は遅延読み込みによるページの伸び（約8,097pxから約39,038px）が原因で、共通ローダーにsessionStorageの位置保存を1つ入れて907ページを同じ仕組みにし、共通ローダー未適用の2ページは理由付きで記録した。",
+      "keywords": "OCR 誤読 原文画像 出典 リンク確認 飛び先確認 □ 推測補完しない 旧字体 フォントサブセット 縦書き リロード復元 sessionStorage 共通ローダー 遅延読み込み"
+    },
     {
       "id": "shrine-map-and-source-library",
       "title": "大量データに座標を足す時、代表点を本物の場所の顔で出さない作り方（粒度の区別と出典の棚分け）",
